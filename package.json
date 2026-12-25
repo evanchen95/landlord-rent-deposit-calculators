@@ -1,0 +1,43 @@
+{
+  "name": "landlord-rent-deposit-calculators",
+  "version": "1.0.0",
+  "description": "Open-source (MIT) calculation engine, tests and JSON dataset for U.S. landlord rent and deposit tools: prorated rent, late fees and 15-state security deposit return deadlines.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Evan Chen",
+  "homepage": "https://calc.lxp4.dpdns.org/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/evanchen95/landlord-rent-deposit-calculators.git"
+  },
+  "bugs": {
+    "url": "https://github.com/evanchen95/landlord-rent-deposit-calculators/issues"
+  },
+  "main": "./src/calculators.js",
+  "exports": {
+    ".": "./src/calculators.js",
+    "./data/security-deposit-deadlines.json": "./data/security-deposit-deadlines.json"
+  },
+  "files": [
+    "src",
+    "data",
+    "index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "keywords": [
+    "landlord",
+    "rental",
+    "prorated-rent",
+    "late-fee",
+    "security-deposit",
+    "real-estate",
+    "calculators"
+  ]
+}

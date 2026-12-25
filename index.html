@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prorated Rent Calculator, Late Fee Estimator &amp; Security Deposit Deadline by State</title>
+<meta name="description" content="Free calculators for small landlords: prorated rent (actual days, 30-day or 365-day basis), late fee estimator, and security deposit return deadlines for 15 U.S. states. No sign-up, no ads.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Rent &amp; Security Deposit Calculators for Landlords">
+<meta property="og:description" content="Prorated rent calculator, late fee estimator, and security deposit return deadline lookup for 15 states — from Nyl Studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M8 21 16 9l8 12z' fill='%23ffffff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Nyl Studio Landlord Calculators",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free single-page calculators for small landlords: prorated rent, late fee estimation, and security deposit return deadlines for 15 U.S. states."
+}
+</script>
+<style>
+  :root {
+    --ink: #182231;
+    --muted: #4b5a6b;
+    --bg: #f3f6fa;
+    --card: #ffffff;
+    --line: #d5dde8;
+    --line-soft: #e6ecf3;
+    --accent: #1d4ed8;
+    --accent-dark: #173ea8;
+    --accent-soft: #e8efff;
+    --ok: #0f6b3f;
+    --warn-bg: #fff8e6;
+    --warn-line: #e6c76a;
+    --error: #a12020;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 8px 24px rgba(16, 24, 40, .06);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 20; border-radius: 0 0 8px 0;
+  }
+  .skip-link:focus { left: 0; }
+  a { color: var(--accent-dark); }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; border-radius: 4px; }
+  .wrap { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 1rem; }
+  header.site { background: #ffffff; border-bottom: 1px solid var(--line-soft); }
+  header.site .wrap { padding-top: 1.6rem; padding-bottom: 1.4rem; }
+  .eyebrow { margin: 0 0 .35rem; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-dark); }
+  h1 { margin: 0 0 .5rem; font-size: clamp(1.55rem, 3.4vw, 2.15rem); line-height: 1.2; letter-spacing: -.01em; }
+  .lede { margin: 0; color: var(--muted); max-width: 62ch; }
+  .badges { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: .9rem 0 0; }
+  .badges li { font-size: .8rem; font-weight: 600; color: #24364c; background: var(--bg); border: 1px solid var(--line-soft); padding: .25rem .6rem; border-radius: 999px; }
+  main { padding: 1.25rem 0 2.5rem; }
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: .4rem;
+    background: #ffffff; border: 1px solid var(--line-soft); border-radius: var(--radius);
+    padding: .4rem; box-shadow: var(--shadow);
+  }
+  .tabs [role="tab"] {
+    flex: 1 1 210px; min-height: 46px; padding: .55rem .8rem;
+    border: 1px solid transparent; border-radius: 10px; background: transparent;
+    font: inherit; font-weight: 650; color: var(--ink); cursor: pointer; text-align: center;
+  }
+  .tabs [role="tab"]:hover { background: var(--bg); }
+  .tabs [role="tab"][aria-selected="true"] { background: var(--accent); color: #ffffff; }
+  .tabs [role="tab"] .tab-sub { display: block; font-size: .74rem; font-weight: 500; opacity: .82; }
+  .panel {
+    margin-top: 1rem; background: var(--card); border: 1px solid var(--line-soft);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.25rem;
+  }
+  .panel > h2 { margin: 0 0 .25rem; font-size: clamp(1.25rem, 2.4vw, 1.5rem); line-height: 1.25; }
+  .panel > .sub { margin: 0 0 1rem; color: var(--muted); max-width: 66ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .field { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+  .field > label, .field > .label { font-weight: 650; font-size: .95rem; }
+  .hint { margin: 0; font-size: .82rem; color: var(--muted); }
+  input[type="number"], input[type="date"], select {
+    width: 100%; min-height: 46px; padding: .5rem .65rem;
+    font: inherit; color: var(--ink); background: #ffffff;
+    border: 1px solid #9aa9bc; border-radius: 9px;
+  }
+  input[type="number"]:focus, input[type="date"]:focus, select:focus { border-color: var(--accent); }
+  .money { display: flex; align-items: stretch; }
+  .money .prefix {
+    display: flex; align-items: center; padding: 0 .6rem; font-weight: 700; color: var(--muted);
+    background: var(--bg); border: 1px solid #9aa9bc; border-right: 0; border-radius: 9px 0 0 9px;
+  }
+  .money input { border-radius: 0 9px 9px 0; }
+  button.btn, a.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+    min-height: 46px; padding: .55rem 1rem; border-radius: 10px;
+    font: inherit; font-weight: 650; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--accent); background: var(--accent); color: #ffffff;
+  }
+  button.btn:hover, a.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  button.btn.secondary { background: #ffffff; color: var(--accent-dark); }
+  button.btn.secondary:hover { background: var(--accent-soft); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: .9rem; }
+  .copy-status { margin: 0; font-size: .85rem; color: var(--ok); font-weight: 600; min-height: 1.2em; }
+  .result {
+    margin-top: 1.1rem; padding: 1rem 1.05rem; border: 1px solid var(--line);
+    border-left: 5px solid var(--accent); border-radius: 12px; background: #fbfcff;
+  }
+  .result-kicker { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent-dark); }
+  .result-amount { margin: .1rem 0 .15rem; font-size: clamp(1.7rem, 5vw, 2.25rem); font-weight: 800; letter-spacing: -.01em; line-height: 1.15; overflow-wrap: anywhere; }
+  .result-sub { margin: 0; color: var(--muted); font-size: .92rem; }
+  .breakdown { list-style: none; margin: .85rem 0 0; padding: .75rem 0 0; border-top: 1px solid var(--line-soft); display: grid; gap: .4rem; }
+  .breakdown li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .9rem; font-size: .93rem; }
+  .breakdown .eq { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+  .breakdown .amt { font-weight: 700; white-space: nowrap; }
+  .breakdown li.plain { display: block; color: var(--muted); }
+  .result-fine { margin: .7rem 0 0; font-size: .82rem; color: var(--muted); }
+  .result .error { margin: 0; color: var(--error); font-weight: 650; }
+  .conditions { margin: .6rem 0 0; padding-left: 1.15rem; font-size: .92rem; color: #26364a; display: grid; gap: .3rem; }
+  .extra-deadlines { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .4rem; }
+  .extra-deadlines li { background: #ffffff; border: 1px solid var(--line-soft); border-radius: 9px; padding: .5rem .65rem; font-size: .9rem; }
+  .extra-deadlines .when { font-weight: 700; }
+  .notice {
+    margin: 1rem 0 0; padding: .75rem .9rem; border: 1px solid var(--warn-line);
+    background: var(--warn-bg); border-radius: 10px; font-size: .88rem; color: #42340c;
+  }
+  .notice strong { color: #2f2405; }
+  details { margin-top: 1rem; border-top: 1px solid var(--line-soft); padding-top: .8rem; }
+  details summary { cursor: pointer; font-weight: 650; }
+  details[open] summary { margin-bottom: .5rem; }
+  details ul, details ol { margin: .3rem 0; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: .93rem; }
+  .section-block { margin-top: 1.25rem; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.25rem; }
+  .section-block h2 { margin: 0 0 .3rem; font-size: clamp(1.2rem, 2.2vw, 1.4rem); }
+  .section-block > p { margin: 0 0 .8rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 720px; }
+  caption { text-align: left; padding: .5rem .65rem; color: var(--muted); font-size: .82rem; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .65rem; border-bottom: 1px solid var(--line-soft); }
+  thead th { background: var(--bg); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+  tbody th { font-weight: 700; white-space: nowrap; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td.days-cell { font-weight: 700; white-space: nowrap; }
+  .cta {
+    margin-top: 1.5rem; background: #ffffff; border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow);
+  }
+  .cta h2 { margin: 0 0 .3rem; font-size: 1.3rem; }
+  .cta p { margin: 0 0 .8rem; color: var(--muted); }
+  .cta ul { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .35rem; }
+  .cta .fine { margin: .7rem 0 0; font-size: .8rem; color: var(--muted); }
+  footer.site { border-top: 1px solid var(--line-soft); background: #ffffff; }
+  footer.site .wrap { padding-top: 1rem; padding-bottom: 1.5rem; font-size: .82rem; color: var(--muted); }
+  footer.site p { margin: .3rem 0; }
+  @media (max-width: 560px) {
+    .panel, .section-block, .cta { padding: 1rem; }
+    .result { padding: .85rem; }
+    .breakdown li { flex-direction: column; }
+    .breakdown .amt { white-space: normal; }
+    .tabs [role="tab"] { flex-basis: 100%; }
+    .actions button.btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { background: #fff; }
+    .tabs, .actions, .cta { display: none; }
+    .panel[hidden] { display: block !important; }
+    .panel, .section-block { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the calculators</a>
+
+<header class="site">
+  <div class="wrap">
+    <p class="eyebrow">Nyl Studio · Free Landlord Tools</p>
+    <h1>Rent &amp; security deposit calculators for small landlords</h1>
+    <p class="lede">Work out a partial month of rent, estimate a late fee, and check how many days your state gives you to return a security deposit. Everything runs in your browser — no sign-up, no email, nothing saved.</p>
+    <ul class="badges">
+      <li>No account needed</li>
+      <li>Works offline</li>
+      <li>15 states with statute citations</li>
+    </ul>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="tabs" role="tablist" aria-label="Landlord calculators">
+    <button type="button" role="tab" id="tab-prorated" aria-controls="panel-prorated" aria-selected="true" tabindex="0">
+      Prorated Rent
+      <span class="tab-sub">Move-in / move-out by the day</span>
+    </button>
+    <button type="button" role="tab" id="tab-late" aria-controls="panel-late" aria-selected="false" tabindex="-1">
+      Late Fee Estimator
+      <span class="tab-sub">Grace period and fee rules</span>
+    </button>
+    <button type="button" role="tab" id="tab-deposit" aria-controls="panel-deposit" aria-selected="false" tabindex="-1">
+      Deposit Deadline
+      <span class="tab-sub">15 state deadlines</span>
+    </button>
+  </div>
+
+  <noscript>
+    <p class="notice" style="margin-top:1rem"><strong>JavaScript is needed for the calculators.</strong> The state deadline table and notes below still explain each state's rule, but the calculations and lookup will not run until JavaScript is enabled.</p>
+  </noscript>
+
+  <!-- ============ TAB 1: PRORATED RENT ============ -->
+  <section class="panel" id="panel-prorated" role="tabpanel" aria-labelledby="tab-prorated" tabindex="0">
+    <h2>Prorated Rent Calculator</h2>
+    <p class="sub">Enter the monthly rent and the exact dates, then pick the proration method your lease or market uses. Move-in date counts as the first day charged; the move-out date is the day keys go back and is not charged (hotel-style).</p>
+
+    <form id="prorate-form" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="p-rent">Monthly rent (USD)</label>
+          <div class="money">
+            <span class="prefix" aria-hidden="true">$</span>
+            <input id="p-rent" name="p-rent" type="number" inputmode="decimal" min="0" step="0.01" value="2000" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-start">Move-in date (first day charged)</label>
+          <input id="p-start" name="p-start" type="date" value="2026-01-15">
+        </div>
+        <div class="field">
+          <label for="p-end">Move-out date (keys returned)</label>
+          <input id="p-end" name="p-end" type="date" value="2026-02-01" aria-describedby="p-end-hint">
+          <p class="hint" id="p-end-hint">Not charged. Staying through Jan 31 and leaving that morning? Set the move-out date to Feb 1.</p>
+        </div>
+        <div class="field">
+          <label for="p-basis">Proration method</label>
+          <select id="p-basis" name="p-basis">
+            <option value="actual" selected>Actual days in the month (rent ÷ days in that month)</option>
+            <option value="30">30-day month (rent ÷ 30)</option>
+            <option value="365">Annualized 365-day (rent × 12 ÷ 365)</option>
+          </select>
+        </div>
+      </div>
+    </form>
+
+    <div class="result" id="p-result" aria-live="polite" aria-atomic="true"></div>
+    <div class="actions">
+      <button type="button" class="btn secondary" id="p-copy">Copy breakdown</button>
+      <p class="copy-status" id="p-copy-status" role="status"></p>
+    </div>
+
+    <details>
+      <summary>How each proration method works</summary>
+      <ul>
+        <li><strong>Actual days in the month:</strong> daily rate = monthly rent ÷ the number of days in that calendar month (28, 29, 30 or 31). Each partial month is charged its occupied days; a full month is charged the flat monthly rent.</li>
+        <li><strong>30-day month:</strong> daily rate = monthly rent ÷ 30. Each partial month is charged occupied days × daily rate; full months are charged the flat monthly rent.</li>
+        <li><strong>Annualized 365-day:</strong> daily rate = (monthly rent × 12) ÷ 365. Each partial month is charged occupied days × daily rate; full months are charged the flat monthly rent.</li>
+        <li><strong>Days counted:</strong> the move-in date is day 1 and the move-out date is not charged. For example, Jan 15 → Feb 1 is 17 days (Jan 15–31).</li>
+        <li><strong>Rounding:</strong> each month's line is rounded to the nearest cent, and the total is the sum of the rounded lines — the same way an invoice adds up.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ============ TAB 2: LATE FEE ============ -->
+  <section class="panel" id="panel-late" role="tabpanel" aria-labelledby="tab-late" tabindex="0" hidden>
+    <h2>Late Fee Estimator</h2>
+    <p class="sub">See how many days late a payment is, how the grace period changes it, and what the late fee comes to under three common lease rules: a flat fee, a percentage of rent, or a first-day charge plus a daily amount.</p>
+
+    <form id="late-form" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="l-rent">Monthly rent (USD)</label>
+          <div class="money">
+            <span class="prefix" aria-hidden="true">$</span>
+            <input id="l-rent" name="l-rent" type="number" inputmode="decimal" min="0" step="0.01" value="2000" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="l-due">Rent due date</label>
+          <input id="l-due" name="l-due" type="date" value="2026-03-01">
+        </div>
+        <div class="field">
+          <label for="l-paid">Date payment was received</label>
+          <input id="l-paid" name="l-paid" type="date" value="2026-03-08">
+        </div>
+        <div class="field">
+          <label for="l-grace">Grace period (days after the due date)</label>
+          <input id="l-grace" name="l-grace" type="number" inputmode="numeric" min="0" step="1" value="3" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="l-rule">Late fee rule in the lease</label>
+          <select id="l-rule" name="l-rule">
+            <option value="fixed">Fixed flat amount</option>
+            <option value="percent" selected>Percentage of monthly rent (one-time)</option>
+            <option value="daily">First chargeable day + daily increase</option>
+          </select>
+        </div>
+        <div class="field" id="l-fixed-wrap" hidden>
+          <label for="l-fixed" id="l-fixed-label">Fixed late fee (USD)</label>
+          <div class="money">
+            <span class="prefix" aria-hidden="true">$</span>
+            <input id="l-fixed" name="l-fixed" type="number" inputmode="decimal" min="0" step="0.01" value="50" autocomplete="off">
+          </div>
+        </div>
+        <div class="field" id="l-percent-wrap">
+          <label for="l-percent">Late fee (% of monthly rent)</label>
+          <div class="money">
+            <span class="prefix" aria-hidden="true">%</span>
+            <input id="l-percent" name="l-percent" type="number" inputmode="decimal" min="0" step="0.01" value="5" autocomplete="off">
+          </div>
+        </div>
+        <div class="field" id="l-daily-wrap" hidden>
+          <label for="l-daily">Each additional late day (USD)</label>
+          <div class="money">
+            <span class="prefix" aria-hidden="true">$</span>
+            <input id="l-daily" name="l-daily" type="number" inputmode="decimal" min="0" step="0.01" value="10" autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="result" id="l-result" aria-live="polite" aria-atomic="true"></div>
+    <div class="actions">
+      <button type="button" class="btn secondary" id="l-copy">Copy breakdown</button>
+      <p class="copy-status" id="l-copy-status" role="status"></p>
+    </div>
+
+    <div class="notice">
+      <strong>Check your state law and lease before charging.</strong> Late fees generally have to be stated in the lease and be a reasonable estimate of the cost of late payment, and some states cap the amount (especially for rent-regulated or subsidized units). This estimator does the arithmetic only — it is not legal advice. If you are unsure whether your lease's fee is enforceable, confirm with a local landlord-tenant attorney or your state's landlord association.
+    </div>
+
+    <details>
+      <summary>How the three fee rules are applied</summary>
+      <ul>
+        <li><strong>Days late</strong> = payment date − due date. Paid on or before the due date: $0.</li>
+        <li><strong>Grace period:</strong> the first <em>N</em> days after the due date are not charged. <strong>Chargeable days</strong> = days late − grace (never below 0).</li>
+        <li><strong>Fixed:</strong> one flat fee on the first chargeable day, no matter how many days pass.</li>
+        <li><strong>Percentage:</strong> a one-time fee = % × monthly rent (not per day).</li>
+        <li><strong>First day + daily:</strong> first chargeable day costs the fixed amount; each additional late day adds the daily amount. Fee = fixed + daily × (chargeable days − 1).</li>
+        <li><strong>Total due</strong> = rent + late fee. The calculator does not add interest, court costs or other lease charges.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ============ TAB 3: DEPOSIT DEADLINE ============ -->
+  <section class="panel" id="panel-deposit" role="tabpanel" aria-labelledby="tab-deposit" tabindex="0" hidden>
+    <h2>Security Deposit Return Deadline Lookup</h2>
+    <p class="sub">Pick your state and the date the tenant returned the keys (or the tenancy ended). You'll get the deadline as a date, the number of days your state allows, and the conditions that change it.</p>
+
+    <form id="deposit-form" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="d-state">State</label>
+          <select id="d-state" name="d-state">
+            <option value="AZ">Arizona — 14 days (excl. weekends/holidays)</option>
+            <option value="CA" selected>California — 21 days</option>
+            <option value="CO">Colorado — 30 days (lease up to 60)</option>
+            <option value="FL">Florida — 15 days / 30-day claim notice</option>
+            <option value="GA">Georgia — 30 days</option>
+            <option value="IL">Illinois — 30 days (45 if no statement)</option>
+            <option value="MA">Massachusetts — 30 days</option>
+            <option value="MI">Michigan — 30-day notice / 45 days</option>
+            <option value="NC">North Carolina — 30 days (final 60)</option>
+            <option value="NJ">New Jersey — 30 days</option>
+            <option value="NY">New York — 14 days</option>
+            <option value="OH">Ohio — 30 days</option>
+            <option value="PA">Pennsylvania — 30 days</option>
+            <option value="TX">Texas — 30 days</option>
+            <option value="WA">Washington — 30 days</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="d-moveout">Keys returned / move-out date</label>
+          <input id="d-moveout" name="d-moveout" type="date" value="2026-12-15" aria-describedby="d-moveout-hint">
+          <p class="hint" id="d-moveout-hint">The date the tenant vacated and handed back possession starts most clocks. If the lease ends later, check the state notes below.</p>
+        </div>
+      </div>
+    </form>
+
+    <div class="result" id="d-result" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="notice">
+      <strong>General information, not legal advice.</strong> Deadlines shown are calculated from the state statutes cited (reviewed December 25, 2026) using the date you enter. City or county ordinances and the lease itself can add requirements, and some states start the clock from a different event (lease end, discovery of abandonment, or tenant demand). Confirm before you act, and keep proof of mailing.
+    </div>
+
+    <details>
+      <summary>Notes on states with special rules</summary>
+      <ul>
+        <li><strong>Arizona:</strong> 14 days <em>excluding</em> Saturdays, Sundays and legal holidays, and the statute also mentions a demand by the tenant. The lookup counts 14 eligible weekdays and skips the usual U.S./Arizona legal holidays.</li>
+        <li><strong>Florida:</strong> 15 days if you are returning the whole deposit; if you intend to withhold, you have 30 days to send a written notice of intent to impose a claim, and the tenant then has 15 days to object.</li>
+        <li><strong>Michigan:</strong> two clocks — 30 days to mail an itemized notice of damages, then 45 days to return the balance or file suit. The tenant must give a forwarding address in writing within 4 days. A 2026 amendment allows electronic transfers.</li>
+        <li><strong>Illinois:</strong> 30 days to send an itemized statement with receipts; if you do not, the full deposit is due within 45 days. Since Jan 1, 2024 the law covers all residential lessors (the old 5+ unit limit was removed).</li>
+        <li><strong>North Carolina:</strong> 30 days for the accounting; if the claim cannot be determined by then, an interim accounting is due at 30 days and a final one within 60 days.</li>
+        <li><strong>Colorado:</strong> 30 days by default (changed from "one month" effective Jan 1, 2026); a written lease may extend it to no more than 60 days.</li>
+        <li><strong>Washington:</strong> 30 days since 2023 (it was 21 days before that) — older online guides may still say 21.</li>
+        <li><strong>Texas, Pennsylvania, Ohio:</strong> the tenant must give a written forwarding address — without it, the clock or the landlord's liability is affected (each state differs; see the table).</li>
+        <li><strong>New York:</strong> 14 days for non-rent-stabilized units; rent-regulated units are covered by separate rules. Missing the deadline forfeits the right to keep any of the deposit.</li>
+        <li><strong>Massachusetts:</strong> if the tenant breaks a written lease and leaves early, the 30 days runs from the end of the lease.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ============ STATE TABLE ============ -->
+  <section class="section-block" aria-labelledby="state-table-title">
+    <h2 id="state-table-title">Security deposit return deadlines by state</h2>
+    <p>Summary of the 15 states in the lookup. Each row links to the statute the calculator uses. Reviewed December 25, 2026.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Security deposit return deadline table, scroll horizontally if needed">
+      <table>
+        <caption>Deadline is measured from the tenant vacating and returning possession unless noted otherwise.</caption>
+        <thead>
+          <tr>
+            <th scope="col">State</th>
+            <th scope="col">Deadline</th>
+            <th scope="col">Key conditions</th>
+            <th scope="col">Statute</th>
+          </tr>
+        </thead>
+        <tbody id="state-table-body">
+          <tr><th scope="row">Arizona (AZ)</th><td class="days-cell">14 days*</td><td>Excludes weekends &amp; legal holidays; after termination, possession and tenant demand; itemized list</td><td><a href="https://www.azleg.gov/ars/33/01321.htm" rel="noopener">A.R.S. § 33-1321</a></td></tr>
+          <tr><th scope="row">California (CA)</th><td class="days-cell">21 days</td><td>Itemized statement; receipts for deductions over $125; 14 days for late repair receipts</td><td><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&amp;sectionNum=1950.5." rel="noopener">Cal. Civ. Code § 1950.5</a></td></tr>
+          <tr><th scope="row">Colorado (CO)</th><td class="days-cell">30 days</td><td>Lease may extend to 60 days; written reasons + documentation</td><td><a href="https://law.justia.com/codes/colorado/title-38/tenants-and-landlords/article-12/part-1/section-38-12-103/" rel="noopener">C.R.S. § 38-12-103</a></td></tr>
+          <tr><th scope="row">Florida (FL)</th><td class="days-cell">15 days / 30 days</td><td>15 days if no claim; 30 days to send notice of intent to withhold; tenant has 15 days to object</td><td><a href="https://www.flsenate.gov/Laws/Statutes/2026/083.49" rel="noopener">Fla. Stat. § 83.49</a></td></tr>
+          <tr><th scope="row">Georgia (GA)</th><td class="days-cell">30 days</td><td>Written statement of exact reasons; mail to last known address; 3-day inspection rule for 10+ units</td><td><a href="https://law.justia.com/codes/georgia/title-44/chapter-7/article-2/section-44-7-34/" rel="noopener">O.C.G.A. § 44-7-34</a></td></tr>
+          <tr><th scope="row">Illinois (IL)</th><td class="days-cell">30 days / 45 days</td><td>30 days itemized statement with receipts; 45 days full refund if no statement; all lessors since 2024</td><td><a href="https://www.ilga.gov/documents/legislation/ilcs/documents/076507100K1.htm" rel="noopener">765 ILCS 710/1</a></td></tr>
+          <tr><th scope="row">Massachusetts (MA)</th><td class="days-cell">30 days</td><td>Sworn itemized list + receipts; if tenant breaks lease, clock runs from lease end</td><td><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B" rel="noopener">M.G.L. c. 186 § 15B</a></td></tr>
+          <tr><th scope="row">Michigan (MI)</th><td class="days-cell">30 days / 45 days</td><td>30-day notice of damages; 45 days to return balance or sue; 4-day forwarding address; e-transfer allowed (2026)</td><td><a href="https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-609" rel="noopener">MCL 554.609</a>; <a href="https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-613" rel="noopener">554.613</a></td></tr>
+          <tr><th scope="row">New Jersey (NJ)</th><td class="days-cell">30 days</td><td>Deposit + interest; itemized deductions; broken lease: clock starts at re-rental or lease end</td><td><a href="https://law.justia.com/codes/new-jersey/title-46/section-46-8-21-1/" rel="noopener">N.J.S.A. 46:8-21.1</a></td></tr>
+          <tr><th scope="row">New York (NY)</th><td class="days-cell">14 days</td><td>Itemized statement; late = forfeits right to retain; non-rent-stabilized units</td><td><a href="https://www.nysenate.gov/legislation/laws/GOB/7-108" rel="noopener">N.Y. Gen. Oblig. Law § 7-108</a></td></tr>
+          <tr><th scope="row">North Carolina (NC)</th><td class="days-cell">30 days (60 final)</td><td>Interim accounting at 30 days and final at 60 if claim undetermined; hold 6 months if address unknown</td><td><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html" rel="noopener">N.C.G.S. § 42-52</a></td></tr>
+          <tr><th scope="row">Ohio (OH)</th><td class="days-cell">30 days</td><td>Itemized written notice + amount due; tenant must give written forwarding address</td><td><a href="https://codes.ohio.gov/ohio-revised-code/section-5321.16" rel="noopener">Ohio Rev. Code § 5321.16</a></td></tr>
+          <tr><th scope="row">Pennsylvania (PA)</th><td class="days-cell">30 days</td><td>Lease end or surrender, whichever first; tenant must give new address in writing</td><td><a href="https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0020.005.000.012.000..HTM" rel="noopener">68 P.S. § 250.512</a></td></tr>
+          <tr><th scope="row">Texas (TX)</th><td class="days-cell">30 days</td><td>Runs from surrender; tenant must give written forwarding address; itemized deductions</td><td><a href="https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm" rel="noopener">Tex. Prop. Code § 92.103</a></td></tr>
+          <tr><th scope="row">Washington (WA)</th><td class="days-cell">30 days</td><td>Statement + invoices; full deposit liability if late; 30 days since 2023 (was 21)</td><td><a href="https://app.leg.wa.gov/RCW/default.aspx?Cite=59.18.280" rel="noopener">RCW 59.18.280</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:.6rem">* Arizona counts 14 days excluding Saturdays, Sundays and legal holidays. All other states listed count calendar days.</p>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Keep the numbers in one place</h2>
+    <p>If these calculators save you time, Nyl Studio makes simple, no-subscription spreadsheets for small landlords:</p>
+    <ul>
+      <li><strong>Rent Ledger Lite</strong> — free. A clean monthly rent ledger you can copy and use today. <a href="https://nylstudio.gumroad.com" rel="noopener">Get it free on Gumroad</a>.</li>
+      <li><strong>Rent Tracker</strong> — $12. The full version with automatic payment status marking, income &amp; expense summary, and one-time purchase (no subscription).</li>
+      <li><strong>8-Pack bundle</strong> — $49. Eight landlord templates in one download.</li>
+    </ul>
+    <p><a class="btn" href="https://nylstudio.gumroad.com" rel="noopener">Visit Nyl Studio on Gumroad</a></p>
+    <p class="fine">Links open nylstudio.gumroad.com in a new page. No pop-ups, no email capture on this page.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Nyl Studio · Free landlord calculators. Educational information only — not legal, tax or accounting advice.</p>
+    <p>State deposit rules verified December 25, 2026 against the statutes linked above. Laws change; confirm with your state or a local attorney before relying on a deadline.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------
+     Pure calculation helpers (also testable from a JS runtime)
+     --------------------------------------------------------------- */
+  var DAY_MS = 86400000;
+  var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function parseISODate(str) {
+    if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+    var p = str.split('-');
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    var ms = Date.UTC(y, m - 1, d);
+    var dt = new Date(ms);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+    return ms;
+  }
+
+  function isoFromMs(ms) {
+    var d = new Date(ms);
+    var mm = String(d.getUTCMonth() + 1);
+    var dd = String(d.getUTCDate());
+    if (mm.length < 2) mm = '0' + mm;
+    if (dd.length < 2) dd = '0' + dd;
+    return d.getUTCFullYear() + '-' + mm + '-' + dd;
+  }
+
+  function fmtMoney(cents) {
+    var neg = cents < 0;
+    var n = Math.abs(cents);
+    var whole = Math.floor(n / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var frac = String(Math.round(n % 100));
+    if (frac.length < 2) frac = '0' + frac;
+    return (neg ? '-$' : '$') + whole + '.' + frac;
+  }
+
+  function fmtDateLong(ms) {
+    var d = new Date(ms);
+    return WEEKDAYS[d.getUTCDay()] + ', ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear();
+  }
+
+  function fmtDateShort(ms) {
+    var d = new Date(ms);
+    return MONTHS[d.getUTCMonth()].slice(0, 3) + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear();
+  }
+
+  function fmtMonthYear(y, m) {
+    return MONTHS[m] + ' ' + y;
+  }
+
+  /* ---------------- Prorated rent ---------------- */
+  function computeProration(rentCents, startISO, endISO, basis) {
+    if (typeof rentCents !== 'number' || !isFinite(rentCents) || rentCents <= 0) {
+      return { ok: false, error: 'Enter a monthly rent greater than $0.' };
+    }
+    var startMs = parseISODate(startISO);
+    var endMs = parseISODate(endISO);
+    if (startMs === null || endMs === null) {
+      return { ok: false, error: 'Enter valid move-in and move-out dates.' };
+    }
+    if (endMs <= startMs) {
+      return { ok: false, error: 'The move-out date must be after the move-in date.' };
+    }
+    if (basis !== 'actual' && basis !== '30' && basis !== '365') basis = 'actual';
+    var totalDays = Math.round((endMs - startMs) / DAY_MS);
+    if (totalDays > 3660) {
+      return { ok: false, error: 'Please choose a range of 10 years or less.' };
+    }
+
+    var basisNames = {
+      actual: 'Actual days in the month',
+      '30': '30-day month',
+      '365': 'Annualized 365-day'
+    };
+    var lines = [];
+    var totalCents = 0;
+    var cursor = startMs;
+
+    while (cursor < endMs) {
+      var d = new Date(cursor);
+      var y = d.getUTCFullYear();
+      var m = d.getUTCMonth();
+      var monthStart = Date.UTC(y, m, 1);
+      var nextMonth = Date.UTC(y, m + 1, 1);
+      var daysInMonth = Math.round((nextMonth - monthStart) / DAY_MS);
+      var segEnd = Math.min(endMs, nextMonth);
+      var segDays = Math.round((segEnd - cursor) / DAY_MS);
+      var isFullMonth = (cursor === monthStart && segEnd === nextMonth);
+      var amountCents, formula, dailyText = '—';
+
+      if (isFullMonth && basis !== 'actual') {
+        amountCents = rentCents;
+        formula = 'Full month — flat monthly rent = ' + fmtMoney(rentCents);
+      } else if (basis === '30') {
+        var daily30 = rentCents / 30;
+        amountCents = Math.round(rentCents * segDays / 30 + 1e-9);
+        dailyText = '$' + (daily30 / 100).toFixed(4) + '/day';
+        formula = segDays + ' days × (' + fmtMoney(rentCents) + ' ÷ 30 = $' + (daily30 / 100).toFixed(4) + '/day) = ' + fmtMoney(amountCents);
+      } else if (basis === '365') {
+        var daily365 = rentCents * 12 / 365;
+        amountCents = Math.round(rentCents * 12 * segDays / 365 + 1e-9);
+        dailyText = '$' + (daily365 / 100).toFixed(4) + '/day';
+        formula = segDays + ' days × (' + fmtMoney(rentCents) + ' × 12 ÷ 365 = $' + (daily365 / 100).toFixed(4) + '/day) = ' + fmtMoney(amountCents);
+      } else {
+        var dailyActual = rentCents / daysInMonth;
+        amountCents = Math.round(rentCents * segDays / daysInMonth + 1e-9);
+        dailyText = '$' + (dailyActual / 100).toFixed(4) + '/day';
+        formula = segDays + ' days × (' + fmtMoney(rentCents) + ' ÷ ' + daysInMonth + ' = $' + (dailyActual / 100).toFixed(4) + '/day) = ' + fmtMoney(amountCents);
+      }
+
+      lines.push({
+        monthLabel: fmtMonthYear(y, m),
+        rangeLabel: fmtDateShort(cursor) + ' – ' + fmtDateShort(segEnd - DAY_MS),
+        days: segDays,
+        daysInMonth: daysInMonth,
+        amountCents: amountCents,
+        amountText: fmtMoney(amountCents),
+        formula: formula,
+        dailyText: dailyText,
+        fullMonth: isFullMonth
+      });
+      totalCents += amountCents;
+      cursor = segEnd;
+    }
+
+    var effRate = totalCents / totalDays / 100;
+    return {
+      ok: true,
+      basis: basis,
+      basisName: basisNames[basis],
+      rentCents: rentCents,
+      totalCents: totalCents,
+      totalText: fmtMoney(totalCents),
+      totalDays: totalDays,
+      startISO: startISO,
+      endISO: endISO,
+      lines: lines,
+      effectiveDailyText: '$' + effRate.toFixed(4) + '/day'
+    };
+  }
+
+  function prorationCopyText(res) {
+    var out = [];
+    out.push('Prorated rent — ' + res.basisName);
+    out.push('Monthly rent: ' + fmtMoney(res.rentCents));
+    out.push('Occupancy: ' + fmtDateShort(parseISODate(res.startISO)) + ' → ' + fmtDateShort(parseISODate(res.endISO)) + ' (move-out date not charged) = ' + res.totalDays + ' days');
+    out.push('');
+    for (var i = 0; i < res.lines.length; i++) {
+      var ln = res.lines[i];
+      out.push('• ' + ln.monthLabel + ' (' + ln.rangeLabel + '): ' + ln.formula);
+    }
+    out.push('');
+    out.push('Total prorated rent: ' + res.totalText);
+    out.push('Effective daily cost: ' + res.effectiveDailyText);
+    return out.join('\n');
+  }
+
+  /* ---------------- Late fee ---------------- */
+  function computeLateFee(rentCents, dueISO, paidISO, graceDays, rule, fixedCents, pct, dailyCents) {
+    if (typeof rentCents !== 'number' || !isFinite(rentCents) || rentCents <= 0) {
+      return { ok: false, error: 'Enter a monthly rent greater than $0.' };
+    }
+    var dueMs = parseISODate(dueISO);
+    var paidMs = parseISODate(paidISO);
+    if (dueMs === null || paidMs === null) {
+      return { ok: false, error: 'Enter valid due and payment dates.' };
+    }
+    if (typeof graceDays !== 'number' || !isFinite(graceDays) || graceDays < 0) graceDays = 0;
+    graceDays = Math.floor(graceDays);
+    if (rule !== 'fixed' && rule !== 'percent' && rule !== 'daily') rule = 'fixed';
+    if (typeof fixedCents !== 'number' || !isFinite(fixedCents) || fixedCents < 0) fixedCents = 0;
+    if (typeof pct !== 'number' || !isFinite(pct) || pct < 0) pct = 0;
+    if (typeof dailyCents !== 'number' || !isFinite(dailyCents) || dailyCents < 0) dailyCents = 0;
+
+    var daysLate = Math.max(0, Math.round((paidMs - dueMs) / DAY_MS));
+    var base = {
+      ok: true,
+      rentCents: rentCents,
+      rentText: fmtMoney(rentCents),
+      dueISO: dueISO,
+      paidISO: paidISO,
+      dueText: fmtDateShort(dueMs),
+      paidText: fmtDateShort(paidMs),
+      graceDays: graceDays,
+      daysLate: daysLate,
+      chargeableDays: 0,
+      feeCents: 0,
+      feeText: fmtMoney(0),
+      totalCents: rentCents,
+      totalText: fmtMoney(rentCents),
+      rule: rule,
+      ruleName: rule === 'fixed' ? 'Fixed flat fee' : (rule === 'percent' ? 'Percentage of monthly rent' : 'First day + daily increase'),
+      lines: []
+    };
+
+    if (daysLate === 0) {
+      base.status = 'on-time';
+      base.lines.push('Payment received on or before the due date (' + base.dueText + ').');
+      base.lines.push('Late fee: $0.00');
+      return base;
+    }
+
+    var chargeableDays = Math.max(0, daysLate - graceDays);
+    base.chargeableDays = chargeableDays;
+    base.lines.push('Days late: ' + daysLate + ' (payment received ' + base.paidText + '; due ' + base.dueText + ')');
+    base.lines.push('Grace period: ' + graceDays + ' day' + (graceDays === 1 ? '' : 's') + ' → chargeable days = ' + daysLate + ' − ' + graceDays + ' = ' + chargeableDays);
+
+    if (chargeableDays === 0) {
+      base.status = 'in-grace';
+      base.lines.push('Within the grace period — no late fee.');
+      return base;
+    }
+
+    var feeCents = 0;
+    if (rule === 'fixed') {
+      feeCents = Math.round(fixedCents + 1e-9);
+      base.lines.push('Fixed late fee: ' + fmtMoney(feeCents));
+    } else if (rule === 'percent') {
+      feeCents = Math.round(rentCents * pct / 100 + 1e-9);
+      base.lines.push('Fee: ' + pct + '% × ' + base.rentText + ' = ' + fmtMoney(feeCents));
+    } else {
+      feeCents = Math.round(fixedCents + dailyCents * (chargeableDays - 1) + 1e-9);
+      base.lines.push('Fee: ' + fmtMoney(fixedCents) + ' (first chargeable day) + ' + fmtMoney(dailyCents) + ' × ' + (chargeableDays - 1) + ' additional day' + ((chargeableDays - 1) === 1 ? '' : 's') + ' = ' + fmtMoney(feeCents));
+    }
+    base.feeCents = feeCents;
+    base.feeText = fmtMoney(feeCents);
+    base.totalCents = rentCents + feeCents;
+    base.totalText = fmtMoney(base.totalCents);
+    base.lines.push('Total due: ' + base.rentText + ' rent + ' + base.feeText + ' late fee = ' + base.totalText);
+    base.status = 'charged';
+    return base;
+  }
+
+  function lateFeeCopyText(res) {
+    var out = [];
+    out.push('Late fee estimate — ' + res.ruleName);
+    out.push('Monthly rent: ' + res.rentText);
+    out.push('Due date: ' + res.dueText + ' · Payment received: ' + res.paidText);
+    for (var i = 0; i < res.lines.length; i++) out.push('• ' + res.lines[i]);
+    out.push('Late fee: ' + res.feeText);
+    out.push('Total due (rent + fee): ' + res.totalText);
+    out.push('Check your lease and state law before charging — not legal advice.');
+    return out.join('\n');
+  }
+
+  /* ---------------- Security deposit deadlines ---------------- */
+  var STATE_INFO = {
+    AZ: {
+      name: 'Arizona', days: 14, kind: 'az-workdays',
+      deadlineText: '14 days excluding weekends and legal holidays',
+      short: 'Excludes weekends & legal holidays; after termination, possession and tenant demand; itemized list',
+      cite: 'A.R.S. § 33-1321(D)',
+      url: 'https://www.azleg.gov/ars/33/01321.htm',
+      conditions: [
+        'Within 14 days excluding Saturdays, Sundays and other legal holidays after termination of tenancy and delivery of possession and demand by the tenant, provide an itemized list of all deductions and any amount due.',
+        'Mail by first class mail to the tenant\'s last known residence unless other arrangements are made in writing.',
+        'If the tenant does not dispute within 60 days after mailing, the itemized amount is deemed valid; failure to comply can lead to double damages (§ 33-1321(E)).'
+      ],
+      extras: []
+    },
+    CA: {
+      name: 'California', days: 21, kind: 'calendar',
+      deadlineText: '21 calendar days',
+      short: 'Itemized statement; receipts for deductions over $125; 14 days for late repair receipts',
+      cite: 'Cal. Civ. Code § 1950.5',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5.',
+      conditions: [
+        'No later than 21 calendar days after the tenant vacates, provide an itemized statement listing any deductions and return the remaining balance.',
+        'Attach copies of invoices or receipts for repair and cleaning deductions that exceed $125; if you did the work, describe the work, time and hourly rate.',
+        'If repairs cannot be completed within 21 days, send a good-faith estimate with the statement and receipts within 14 days after completion.',
+        'Bad-faith failure to comply can forfeit the right to claim any of the deposit.'
+      ],
+      extras: []
+    },
+    CO: {
+      name: 'Colorado', days: 30, kind: 'calendar',
+      deadlineText: '30 days (a written lease may extend up to 60 days)',
+      short: 'Lease may extend to 60 days; written reasons + documentation',
+      cite: 'C.R.S. § 38-12-103(1)(a)',
+      url: 'https://law.justia.com/codes/colorado/title-38/tenants-and-landlords/article-12/part-1/section-38-12-103/',
+      conditions: [
+        'Within 30 days after the lease terminates or the premises are surrendered (whichever is later), return the deposit or provide a written statement of the exact reasons for retention with documentation.',
+        'A written lease may set a longer period, but not more than 60 days.',
+        'HB25-1249, effective January 1, 2026, changed the default from "one month" to 30 days.',
+        'Wrongful withholding can lead to treble damages after a 7-day demand notice.'
+      ],
+      extras: [
+        { days: 60, kind: 'calendar', label: 'Longest deadline a written lease may set' }
+      ]
+    },
+    FL: {
+      name: 'Florida', days: 15, kind: 'calendar',
+      deadlineText: '15 days if no claim is made; 30 days to send a notice of intent to withhold',
+      short: '15 days if no claim; 30 days to send notice of intent to withhold; tenant has 15 days to object',
+      cite: 'Fla. Stat. § 83.49(3)',
+      url: 'https://www.flsenate.gov/Laws/Statutes/2026/083.49',
+      conditions: [
+        'If you do not intend to impose a claim on the deposit: return it within 15 days after the rental agreement ends.',
+        'If you intend to withhold: send the tenant a written notice of intent to impose a claim within 30 days after the rental agreement ends (certified mail, or email per s. 83.505). The tenant then has 15 days after receipt to object in writing.',
+        'If the 30-day notice is not sent, the landlord forfeits the right to impose the claim.',
+        'A tenant who vacates early without 7 days\' written notice may lose the notice requirement, but not the right to the deposit.'
+      ],
+      extras: [
+        { days: 30, kind: 'calendar', label: 'Deadline to send notice of intent to impose a claim (if withholding)' }
+      ]
+    },
+    GA: {
+      name: 'Georgia', days: 30, kind: 'calendar',
+      deadlineText: '30 days',
+      short: 'Written statement of exact reasons; mail to last known address; 3-day inspection rule for 10+ units',
+      cite: 'O.C.G.A. § 44-7-34',
+      url: 'https://law.justia.com/codes/georgia/title-44/chapter-7/article-2/section-44-7-34/',
+      conditions: [
+        'Within 30 days after obtaining possession, return the full deposit or send a written statement of the exact reasons for retaining any portion (with the list of damages).',
+        'Mail the statement and any refund to the tenant\'s last known address by first-class mail; if returned undelivered after reasonable effort, the payment becomes the landlord\'s property 90 days after mailing.',
+        'Landlords who own more than 10 rental units (or use a manager) must also perform a move-out inspection within 3 business days (§ 44-7-33).'
+      ],
+      extras: []
+    },
+    IL: {
+      name: 'Illinois', days: 30, kind: 'calendar',
+      deadlineText: '30 days for an itemized statement; 45 days for a full refund if no statement is sent',
+      short: '30 days itemized statement with receipts; 45 days full refund if no statement; all lessors since 2024',
+      cite: '765 ILCS 710/1',
+      url: 'https://www.ilga.gov/documents/legislation/ilcs/documents/076507100K1.htm',
+      conditions: [
+        'Within 30 days after the tenant vacates (or the tenant\'s right of possession ends, whichever is later), furnish an itemized statement of damage with paid receipts or estimates.',
+        'If no itemized statement and receipts are sent, return the full security deposit within 45 days.',
+        'Since January 1, 2024 (P.A. 103-224) the Act applies to all residential lessors — the old "5 or more units" threshold was removed.',
+        'If the tenant does not provide a mailing or email address, the landlord is not liable for penalties for failure to deliver.'
+      ],
+      extras: [
+        { days: 45, kind: 'calendar', label: 'Full refund deadline if no itemized statement is furnished' }
+      ]
+    },
+    MA: {
+      name: 'Massachusetts', days: 30, kind: 'calendar',
+      deadlineText: '30 days',
+      short: 'Sworn itemized list + receipts; if tenant breaks lease, clock runs from lease end',
+      cite: 'M.G.L. c. 186, § 15B(4)',
+      url: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+      conditions: [
+        'Within 30 days after the end of the tenancy (or termination of a tenancy-at-will), return the deposit balance with an itemized list of damages sworn under pains and penalties of perjury, plus estimates, bills or receipts.',
+        'If the tenant has a written lease and moves out before it ends, the 30 days runs from the end of the lease.',
+        'Failure forfeits the right to retain any part of the deposit; the court may award up to treble damages.'
+      ],
+      extras: []
+    },
+    MI: {
+      name: 'Michigan', days: 30, kind: 'calendar',
+      deadlineText: '30 days to mail a notice of damages; 45 days to return the balance or file suit',
+      short: '30-day notice of damages; 45 days to return balance or sue; 4-day forwarding address; e-transfer allowed (2026)',
+      cite: 'MCL 554.609; MCL 554.613',
+      url: 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-609',
+      conditions: [
+        'Mail an itemized notice of damages (with estimated cost of each item) within 30 days after termination of occupancy (MCL 554.609).',
+        'Within 45 days after termination of occupancy, either file suit for damages or return the balance of the deposit (MCL 554.613); failure can waive claimed damages and expose double damages.',
+        'Missing the 30-day notice means the landlord agrees no damages are due and must remit the full deposit immediately (MCL 554.610).',
+        'The tenant must give a forwarding address in writing within 4 days (MCL 554.611). Since September 21, 2026 (Act 102), electronic transfers are allowed if deposited within 10 days after mailing the notice.'
+      ],
+      extras: [
+        { days: 45, kind: 'calendar', label: 'Deadline to return the balance or file suit' }
+      ]
+    },
+    NC: {
+      name: 'North Carolina', days: 30, kind: 'calendar',
+      deadlineText: '30 days (interim accounting at 30 days, final accounting within 60 days if the claim cannot be determined)',
+      short: 'Interim accounting at 30 days and final at 60 if claim undetermined; hold 6 months if address unknown',
+      cite: 'N.C.G.S. § 42-52',
+      url: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html',
+      conditions: [
+        'Within 30 days after termination of the tenancy and delivery of possession, mail or deliver a written itemized statement of any damage together with any balance.',
+        'If the extent of the claim cannot be determined within 30 days: send an interim accounting by day 30 and a final accounting within 60 days.',
+        'If the tenant\'s address is unknown, apply the deposit as permitted after 30 days and hold the balance for at least six months.'
+      ],
+      extras: [
+        { days: 60, kind: 'calendar', label: 'Final accounting if the claim cannot be determined within 30 days' }
+      ]
+    },
+    NJ: {
+      name: 'New Jersey', days: 30, kind: 'calendar',
+      deadlineText: '30 days',
+      short: 'Deposit + interest; itemized deductions; broken lease: clock starts at re-rental or lease end',
+      cite: 'N.J.S.A. 46:8-21.1',
+      url: 'https://law.justia.com/codes/new-jersey/title-46/section-46-8-21-1/',
+      conditions: [
+        'Within 30 days after the lease terminates, return the deposit plus the tenant\'s share of interest, less allowable charges, with an itemized statement.',
+        'Return by personal delivery or registered/certified mail.',
+        'If the tenant breaks the lease, the 30 days runs from re-rental of the unit or lease expiration, whichever comes first (per N.J. DCA guidance).'
+      ],
+      extras: []
+    },
+    NY: {
+      name: 'New York', days: 14, kind: 'calendar',
+      deadlineText: '14 days',
+      short: 'Itemized statement; late = forfeits right to retain; non-rent-stabilized units',
+      cite: 'N.Y. Gen. Oblig. Law § 7-108(1-a)(e)',
+      url: 'https://www.nysenate.gov/legislation/laws/GOB/7-108',
+      conditions: [
+        'Within 14 days after the tenant vacates, provide an itemized statement showing the basis for any amount kept and return the remaining portion of the deposit.',
+        'If the statement and deposit are not provided within 14 days, the landlord forfeits the right to retain any portion of the deposit.',
+        'Applies to non-rent-stabilized dwelling units; rent-regulated units have separate rules (GOL § 7-107).'
+      ],
+      extras: []
+    },
+    OH: {
+      name: 'Ohio', days: 30, kind: 'calendar',
+      deadlineText: '30 days after termination and delivery of possession',
+      short: 'Itemized written notice + amount due; tenant must give written forwarding address',
+      cite: 'Ohio Rev. Code § 5321.16(B)',
+      url: 'https://codes.ohio.gov/ohio-revised-code/section-5321.16',
+      conditions: [
+        'Deliver a written itemized notice of any deductions, together with the amount due, within 30 days after termination of the rental agreement and delivery of possession.',
+        'The tenant must provide the landlord with a forwarding or new address in writing; failing to do so bars damages and attorney fees under § 5321.16(C).',
+        'Failure to comply can make the landlord liable for the amount wrongfully withheld plus an equal amount and reasonable attorney fees.'
+      ],
+      extras: []
+    },
+    PA: {
+      name: 'Pennsylvania', days: 30, kind: 'calendar',
+      deadlineText: '30 days from lease termination or surrender (whichever occurs first)',
+      short: 'Lease end or surrender, whichever first; tenant must give new address in writing',
+      cite: '68 P.S. § 250.512(a)',
+      url: 'https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0020.005.000.012.000..HTM',
+      conditions: [
+        'Within 30 days of lease termination or surrender and acceptance of the premises (whichever occurs first), provide a written list of damages and pay the difference between the deposit and actual damages.',
+        'The tenant must give the landlord a new address in writing upon termination or surrender; otherwise the landlord is relieved from liability under this section (§ 250.512(e)).',
+        'Failure to send the written list within 30 days forfeits the right to withhold any part of the deposit; double damages may apply (§ 250.512(b)–(c)).'
+      ],
+      extras: []
+    },
+    TX: {
+      name: 'Texas', days: 30, kind: 'calendar',
+      deadlineText: '30 days after the tenant surrenders the premises',
+      short: 'Runs from surrender; tenant must give written forwarding address; itemized deductions',
+      cite: 'Tex. Prop. Code § 92.103',
+      url: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm',
+      conditions: [
+        'Refund the security deposit on or before the 30th day after the date the tenant surrenders the premises (Tex. Prop. Code § 92.103).',
+        'The landlord is not obligated to return the deposit or give a written description until the tenant gives a written forwarding address (§ 92.107).',
+        'If any part is retained, give a written description and itemized list of deductions (§ 92.104); a refund or accounting postmarked by the deadline counts (§ 92.1041).',
+        'Missing the deadline creates a presumption of bad faith (§ 92.109).'
+      ],
+      extras: []
+    },
+    WA: {
+      name: 'Washington', days: 30, kind: 'calendar',
+      deadlineText: '30 days',
+      short: 'Statement + invoices; full deposit liability if late; 30 days since 2023 (was 21)',
+      cite: 'RCW 59.18.280(1)(a)',
+      url: 'https://app.leg.wa.gov/RCW/default.aspx?Cite=59.18.280',
+      conditions: [
+        'Within 30 days after termination of the rental agreement and vacation of the premises (or 30 days after learning of an abandonment), provide a full and specific statement of the basis for retaining any of the deposit, with documentation and any refund due.',
+        'The deadline was extended from 21 to 30 days in 2023 (2023 c 331 § 4) — older guides may still say 21 days.',
+        'Failure to comply makes the landlord liable for the full amount of the deposit and bars defenses; the court may award up to two times the deposit for intentional refusal.'
+      ],
+      extras: []
+    }
+  };
+
+  function nthWeekdayOfMonth(year, monthIdx, weekday, n) {
+    var first = Date.UTC(year, monthIdx, 1);
+    var firstDow = new Date(first).getUTCDay();
+    var offset = (weekday - firstDow + 7) % 7;
+    return first + (offset + (n - 1) * 7) * DAY_MS;
+  }
+
+  function lastWeekdayOfMonth(year, monthIdx, weekday) {
+    var firstNext = Date.UTC(year, monthIdx + 1, 1);
+    var last = firstNext - DAY_MS;
+    var dow = new Date(last).getUTCDay();
+    var diff = (dow - weekday + 7) % 7;
+    return last - diff * DAY_MS;
+  }
+
+  function observedDate(ms) {
+    var dow = new Date(ms).getUTCDay();
+    if (dow === 6) return ms - DAY_MS;
+    if (dow === 0) return ms + DAY_MS;
+    return ms;
+  }
+
+  function buildHolidaySet(year) {
+    var set = {};
+    for (var y = year - 1; y <= year + 1; y++) {
+      var fixed = [Date.UTC(y, 0, 1), Date.UTC(y, 5, 19), Date.UTC(y, 6, 4), Date.UTC(y, 10, 11), Date.UTC(y, 11, 25)];
+      for (var i = 0; i < fixed.length; i++) set[isoFromMs(observedDate(fixed[i]))] = true;
+      var moving = [
+        nthWeekdayOfMonth(y, 0, 1, 3),   // MLK Day
+        nthWeekdayOfMonth(y, 1, 1, 3),   // Presidents' Day
+        lastWeekdayOfMonth(y, 4, 1),     // Memorial Day
+        nthWeekdayOfMonth(y, 8, 1, 1),   // Labor Day
+        nthWeekdayOfMonth(y, 9, 1, 2),   // Columbus Day
+        nthWeekdayOfMonth(y, 10, 4, 4)   // Thanksgiving
+      ];
+      for (var j = 0; j < moving.length; j++) set[isoFromMs(moving[j])] = true;
+    }
+    return set;
+  }
+
+  function addAzDays(startMs, count) {
+    var set = buildHolidaySet(new Date(startMs).getUTCFullYear());
+    var d = startMs;
+    var counted = 0;
+    var skipped = 0;
+    while (counted < count) {
+      d += DAY_MS;
+      var dow = new Date(d).getUTCDay();
+      if (dow === 0 || dow === 6 || set[isoFromMs(d)]) {
+        skipped += 1;
+        continue;
+      }
+      counted += 1;
+    }
+    return { dateMs: d, skipped: skipped };
+  }
+
+  function computeDepositDeadline(stateCode, moveOutISO) {
+    var info = STATE_INFO[stateCode];
+    if (!info) return { ok: false, error: 'Choose a state from the list.' };
+    var startMs = parseISODate(moveOutISO);
+    if (startMs === null) return { ok: false, error: 'Enter a valid move-out date.' };
+
+    var primaryMs, skipped = 0;
+    if (info.kind === 'az-workdays') {
+      var az = addAzDays(startMs, info.days);
+      primaryMs = az.dateMs;
+      skipped = az.skipped;
+    } else {
+      primaryMs = startMs + info.days * DAY_MS;
+    }
+
+    var extras = [];
+    for (var i = 0; i < info.extras.length; i++) {
+      var ex = info.extras[i];
+      var exMs;
+      if (ex.kind === 'az-workdays') exMs = addAzDays(startMs, ex.days).dateMs;
+      else exMs = startMs + ex.days * DAY_MS;
+      extras.push({
+        label: ex.label,
+        days: ex.days,
+        dateMs: exMs,
+        dateISO: isoFromMs(exMs),
+        dateShort: fmtDateShort(exMs),
+        dateLong: fmtDateLong(exMs)
+      });
+    }
+
+    return {
+      ok: true,
+      code: stateCode,
+      name: info.name,
+      days: info.days,
+      kind: info.kind,
+      deadlineText: info.deadlineText,
+      primaryMs: primaryMs,
+      primaryISO: isoFromMs(primaryMs),
+      primaryShort: fmtDateShort(primaryMs),
+      primaryLong: fmtDateLong(primaryMs),
+      startMs: startMs,
+      startShort: fmtDateShort(startMs),
+      spanDays: Math.round((primaryMs - startMs) / DAY_MS),
+      skippedDays: skipped,
+      extras: extras,
+      conditions: info.conditions,
+      cite: info.cite,
+      url: info.url
+    };
+  }
+
+  function depositCopyText(res) {
+    var out = [];
+    out.push(res.name + ' security deposit return deadline');
+    out.push('Keys returned / move-out date: ' + res.startShort);
+    out.push('Deadline: ' + res.primaryLong + ' (' + res.deadlineText + ')');
+    if (res.kind === 'az-workdays') out.push('Calendar span: ' + res.spanDays + ' days (' + res.skippedDays + ' weekend/holiday days skipped)');
+    for (var i = 0; i < res.extras.length; i++) out.push('• ' + res.extras[i].label + ': ' + res.extras[i].dateLong);
+    out.push('Statute: ' + res.cite + ' — ' + res.url);
+    out.push('Reviewed December 25, 2026. General information, not legal advice.');
+    return out.join('\n');
+  }
+
+  function findStateByQuery(q) {
+    if (!q) return null;
+    q = String(q).trim().toLowerCase();
+    if (STATE_INFO[q.toUpperCase()]) return q.toUpperCase();
+    var keys = Object.keys(STATE_INFO);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (STATE_INFO[k].name.toLowerCase() === q || (STATE_INFO[k].name + ' ' + k).toLowerCase() === q) return k;
+    }
+    return null;
+  }
+
+  /* Expose pure functions for tests and for anyone poking at the console */
+  var API = {
+    parseISODate: parseISODate,
+    isoFromMs: isoFromMs,
+    fmtMoney: fmtMoney,
+    fmtDateLong: fmtDateLong,
+    computeProration: computeProration,
+    prorationCopyText: prorationCopyText,
+    computeLateFee: computeLateFee,
+    lateFeeCopyText: lateFeeCopyText,
+    computeDepositDeadline: computeDepositDeadline,
+    depositCopyText: depositCopyText,
+    STATE_INFO: STATE_INFO,
+    findStateByQuery: findStateByQuery,
+    addAzDays: addAzDays
+  };
+  if (typeof window !== 'undefined') window.NylStudioCalculators = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+
+  /* ---------------------------------------------------------------
+     DOM wiring — skipped when this script runs outside a browser
+     --------------------------------------------------------------- */
+  if (typeof document === 'undefined') return;
+
+  var lastProrationText = '';
+  var lastLateText = '';
+  var lastDepositText = '';
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function initTabs() {
+    var tablist = document.querySelector('.tabs');
+    if (!tablist) return;
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return;
+
+    function activate(tab, focus) {
+      if (!tab) return;
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i];
+        var selected = t === tab;
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.setAttribute('tabindex', selected ? '0' : '-1');
+        var panel = $(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !selected;
+      }
+      if (focus) tab.focus();
+    }
+
+    for (var i = 0; i < tabs.length; i++) {
+      (function (tab, idx) {
+        tab.addEventListener('click', function () { activate(tab, false); });
+        tab.addEventListener('keydown', function (ev) {
+          var next = null;
+          if (ev.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+          else if (ev.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+          else if (ev.key === 'Home') next = tabs[0];
+          else if (ev.key === 'End') next = tabs[tabs.length - 1];
+          else return;
+          ev.preventDefault();
+          activate(next, true);
+        });
+      })(tabs[i], i);
+    }
+
+    var hash = '';
+    try { hash = (window.location.hash || '').replace('#', ''); } catch (e) { hash = ''; }
+    var initial = null;
+    for (var j = 0; j < tabs.length; j++) {
+      if (tabs[j].id === 'tab-' + hash) initial = tabs[j];
+    }
+    activate(initial || tabs[0], false);
+  }
+
+  function copyText(text, statusEl) {
+    if (!text) return;
+    function done(ok) {
+      if (statusEl) statusEl.textContent = ok ? 'Copied to clipboard.' : 'Could not copy automatically — select the breakdown and copy it.';
+      if (ok && statusEl) {
+        window.setTimeout(function () { if (statusEl.textContent === 'Copied to clipboard.') statusEl.textContent = ''; }, 4000);
+      }
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(!!ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ----- Prorated rent ----- */
+  function updateProrated() {
+    var out = $('p-result');
+    if (!out) return;
+    var rent = parseFloat($('p-rent').value);
+    var rentCents = isFinite(rent) ? Math.round(rent * 100) : NaN;
+    var res = computeProration(rentCents, $('p-start').value, $('p-end').value, $('p-basis').value);
+    if (!res.ok) {
+      lastProrationText = '';
+      out.innerHTML = '<p class="error">' + esc(res.error) + '</p>';
+      return;
+    }
+    var html = '';
+    html += '<p class="result-kicker">Total prorated rent</p>';
+    html += '<p class="result-amount">' + esc(res.totalText) + '</p>';
+    html += '<p class="result-sub">' + res.totalDays + ' day' + (res.totalDays === 1 ? '' : 's') + ' charged · ' + esc(fmtDateShort(parseISODate(res.startISO))) + ' → ' + esc(fmtDateShort(parseISODate(res.endISO))) + ' (move-out not charged) · ' + esc(res.basisName) + '</p>';
+    html += '<ul class="breakdown">';
+    for (var i = 0; i < res.lines.length; i++) {
+      var ln = res.lines[i];
+      html += '<li><span class="eq"><strong>' + esc(ln.monthLabel) + '</strong> (' + esc(ln.rangeLabel) + ', ' + ln.days + ' day' + (ln.days === 1 ? '' : 's') + '): ' + esc(ln.formula) + '</span><span class="amt">' + esc(ln.amountText) + '</span></li>';
+    }
+    html += '</ul>';
+    html += '<p class="result-fine">Effective daily cost: ' + esc(res.effectiveDailyText) + ' (' + esc(res.totalText) + ' ÷ ' + res.totalDays + ' days). Daily rates: ';
+    var rates = [];
+    for (var j = 0; j < res.lines.length; j++) rates.push(esc(res.lines[j].monthLabel) + ' ' + esc(res.lines[j].dailyText));
+    html += rates.join(' · ') + '.</p>';
+    out.innerHTML = html;
+    lastProrationText = prorationCopyText(res);
+  }
+
+  /* ----- Late fee ----- */
+  function syncLateRule() {
+    var rule = $('l-rule').value;
+    var fixedWrap = $('l-fixed-wrap');
+    var percentWrap = $('l-percent-wrap');
+    var dailyWrap = $('l-daily-wrap');
+    var fixedLabel = $('l-fixed-label');
+    if (fixedWrap) fixedWrap.hidden = !(rule === 'fixed' || rule === 'daily');
+    if (percentWrap) percentWrap.hidden = !(rule === 'percent');
+    if (dailyWrap) dailyWrap.hidden = !(rule === 'daily');
+    if (fixedLabel) fixedLabel.textContent = rule === 'daily' ? 'First chargeable day (USD)' : 'Fixed late fee (USD)';
+  }
+
+  function updateLateFee() {
+    var out = $('l-result');
+    if (!out) return;
+    var rent = parseFloat($('l-rent').value);
+    var rentCents = isFinite(rent) ? Math.round(rent * 100) : NaN;
+    var grace = parseFloat($('l-grace').value);
+    var fixed = parseFloat($('l-fixed').value);
+    var pct = parseFloat($('l-percent').value);
+    var daily = parseFloat($('l-daily').value);
+    var res = computeLateFee(
+      rentCents, $('l-due').value, $('l-paid').value, grace, $('l-rule').value,
+      isFinite(fixed) ? Math.round(fixed * 100) : 0,
+      isFinite(pct) ? pct : 0,
+      isFinite(daily) ? Math.round(daily * 100) : 0
+    );
+    if (!res.ok) {
+      lastLateText = '';
+      out.innerHTML = '<p class="error">' + esc(res.error) + '</p>';
+      return;
+    }
+    var kicker = res.status === 'on-time' ? 'On time' : (res.status === 'in-grace' ? 'Within grace period' : 'Estimated late fee');
+    var html = '';
+    html += '<p class="result-kicker">' + esc(kicker) + '</p>';
+    html += '<p class="result-amount">' + esc(res.feeText) + '</p>';
+    if (res.status === 'on-time') {
+      html += '<p class="result-sub">Paid on or before the due date (' + esc(res.dueText) + ') — no late fee.</p>';
+    } else if (res.status === 'in-grace') {
+      html += '<p class="result-sub">' + res.daysLate + ' day' + (res.daysLate === 1 ? '' : 's') + ' past due, within the ' + res.graceDays + '-day grace period — no late fee.</p>';
+    } else {
+      html += '<p class="result-sub">' + res.daysLate + ' days past due · ' + res.graceDays + '-day grace · ' + res.chargeableDays + ' chargeable day' + (res.chargeableDays === 1 ? '' : 's') + ' · ' + esc(res.ruleName) + '</p>';
+    }
+    html += '<ul class="breakdown">';
+    for (var i = 0; i < res.lines.length; i++) html += '<li class="plain">' + esc(res.lines[i]) + '</li>';
+    html += '</ul>';
+    html += '<p class="result-fine">Total due including rent: ' + esc(res.totalText) + '.</p>';
+    out.innerHTML = html;
+    lastLateText = lateFeeCopyText(res);
+  }
+
+  /* ----- Deposit deadline ----- */
+  function updateDeposit() {
+    var out = $('d-result');
+    if (!out) return;
+    var res = computeDepositDeadline($('d-state').value, $('d-moveout').value);
+    if (!res.ok) {
+      lastDepositText = '';
+      out.innerHTML = '<p class="error">' + esc(res.error) + '</p>';
+      return;
+    }
+    var html = '';
+    html += '<p class="result-kicker">' + esc(res.name) + ' — return deadline</p>';
+    html += '<p class="result-amount">' + esc(res.primaryLong) + '</p>';
+    html += '<p class="result-sub">' + esc(res.deadlineText) + ' after ' + esc(res.startShort) + ' (' + esc(res.kind === 'az-workdays' ? res.spanDays + ' calendar days, ' + res.skippedDays + ' weekend/holiday day' + (res.skippedDays === 1 ? '' : 's') + ' skipped' : res.days + ' calendar days') + ')</p>';
+    html += '<ul class="breakdown">';
+    if (res.kind === 'az-workdays') {
+      html += '<li class="plain">' + esc(res.startShort) + ' + 14 eligible weekdays (weekends and legal holidays skipped) = ' + esc(res.primaryShort) + '</li>';
+    } else {
+      html += '<li class="plain">' + esc(res.startShort) + ' + ' + res.days + ' days = ' + esc(res.primaryShort) + '</li>';
+    }
+    if (res.extras.length) {
+      html += '<li class="plain"><strong>Other deadlines that may apply:</strong></li>';
+      for (var i = 0; i < res.extras.length; i++) {
+        var ex = res.extras[i];
+        html += '<li class="plain">• ' + esc(ex.label) + ': <strong>' + esc(ex.dateLong) + '</strong> (' + esc(res.startShort) + ' + ' + ex.days + ' days = ' + esc(ex.dateShort) + ')</li>';
+      }
+    }
+    html += '</ul>';
+    html += '<p class="result-kicker" style="margin-top:.9rem">Key conditions</p>';
+    html += '<ul class="conditions">';
+    for (var j = 0; j < res.conditions.length; j++) html += '<li>' + esc(res.conditions[j]) + '</li>';
+    html += '</ul>';
+    html += '<p class="result-fine">Statute: <a href="' + esc(res.url) + '" rel="noopener">' + esc(res.cite) + '</a> · reviewed December 25, 2026 · General information, not legal advice.</p>';
+    out.innerHTML = html;
+    lastDepositText = depositCopyText(res);
+  }
+
+  function init() {
+    initTabs();
+
+    var pInputs = ['p-rent', 'p-start', 'p-end', 'p-basis'];
+    for (var i = 0; i < pInputs.length; i++) {
+      var el = $(pInputs[i]);
+      if (el) { el.addEventListener('input', updateProrated); el.addEventListener('change', updateProrated); }
+    }
+    var pCopy = $('p-copy');
+    if (pCopy) pCopy.addEventListener('click', function () { copyText(lastProrationText, $('p-copy-status')); });
+
+    var lInputs = ['l-rent', 'l-due', 'l-paid', 'l-grace', 'l-rule', 'l-fixed', 'l-percent', 'l-daily'];
+    for (var j = 0; j < lInputs.length; j++) {
+      var lel = $(lInputs[j]);
+      if (lel) {
+        lel.addEventListener('input', function () { syncLateRule(); updateLateFee(); });
+        lel.addEventListener('change', function () { syncLateRule(); updateLateFee(); });
+      }
+    }
+    var lCopy = $('l-copy');
+    if (lCopy) lCopy.addEventListener('click', function () { copyText(lastLateText, $('l-copy-status')); });
+
+    var dState = $('d-state');
+    var dMoveout = $('d-moveout');
+    if (dState) dState.addEventListener('change', updateDeposit);
+    if (dMoveout) dMoveout.addEventListener('input', updateDeposit);
+    if (dMoveout) dMoveout.addEventListener('change', updateDeposit);
+
+    syncLateRule();
+    updateProrated();
+    updateLateFee();
+    updateDeposit();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
