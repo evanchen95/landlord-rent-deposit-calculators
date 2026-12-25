@@ -30,10 +30,20 @@ import {
   depositCopyText,
   findStateByQuery,
   listStates,
-  addAzDays
+  addAzDays,
+  stateSlug,
+  statePagePath,
+  STATE_BY_SLUG,
+  STATE_PAGE_PREFIX
 } from '../src/calculators.js';
 
-const EXPECTED_STATES = ['AZ', 'CA', 'CO', 'FL', 'GA', 'IL', 'MA', 'MI', 'NC', 'NJ', 'NY', 'OH', 'PA', 'TX', 'WA'];
+const EXPECTED_STATES = [
+  'AK', 'AL', 'AR', 'AZ', 'CA', 'CO', 'CT', 'DC', 'DE', 'FL', 'GA', 'HI', 'IA', 'ID', 'IL', 'IN', 'KS',
+  'KY', 'LA', 'MA', 'MD', 'ME', 'MI', 'MN', 'MO', 'MS', 'MT', 'NC', 'ND', 'NE', 'NH', 'NJ', 'NM', 'NV',
+  'NY', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VA', 'VT', 'WA', 'WI', 'WV', 'WY'
+];
+const NO_FIXED_STATES = ['KY', 'TN'];
+const CALENDAR_STATES = EXPECTED_STATES.filter((c) => c !== 'AZ' && !NO_FIXED_STATES.includes(c));
 
 /** Strip vm-realm prototypes so deepStrictEqual compares plain data. */
 const plain = (value) => JSON.parse(JSON.stringify(value));
@@ -65,29 +75,50 @@ test('dataset metadata is complete', () => {
   assert.equal(DATA_META.license, 'MIT');
   assert.ok(DATA_META.disclaimer.includes('not legal advice'));
   assert.equal(DATA_META.last_reviewed, REVIEWED_DATE);
-  assert.equal(DATASET.states.length, 15);
+  assert.equal(DATASET.states.length, 51);
 });
 
-test('dataset contains exactly the 15 expected states, sorted by code, with no duplicates', () => {
+test('dataset contains exactly the 51 jurisdictions (50 states + DC), sorted by code, with no duplicates', () => {
   const codes = STATE_DATA.map((s) => s.code);
-  assert.equal(codes.length, 15);
-  assert.equal(new Set(codes).size, 15);
+  assert.equal(codes.length, 51);
+  assert.equal(new Set(codes).size, 51);
   assert.deepEqual([...codes].sort(), EXPECTED_STATES.slice().sort());
   assert.deepEqual([...STATE_CODES], codes);
   assert.equal(Object.isFrozen(STATE_CODES), true);
   assert.equal(Object.isFrozen(STATE_INFO), true);
   assert.deepEqual(Object.keys(STATE_INFO).sort(), EXPECTED_STATES.slice().sort());
+  assert.ok(codes.includes('DC'), 'District of Columbia is present');
+
+  const slugs = STATE_DATA.map((s) => s.slug);
+  assert.equal(new Set(slugs).size, 51, 'slugs are unique');
+  for (const s of STATE_DATA) {
+    assert.equal(s.slug, stateSlug(s.state), `${s.code} slug derived from state name`);
+    assert.match(s.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, `${s.code} slug format`);
+  }
+  assert.equal(STATE_BY_SLUG['district-of-columbia'], 'DC');
+  assert.equal(STATE_BY_SLUG['new-hampshire'], 'NH');
+  assert.equal(Object.keys(STATE_BY_SLUG).length, 51);
+  assert.equal(STATE_PAGE_PREFIX, '/deposit/');
+  assert.equal(statePagePath('CA'), '/deposit/california');
+  assert.equal(statePagePath('dc'), '/deposit/district-of-columbia');
+  assert.equal(statePagePath('ZZ'), null);
 });
 
 test('every state record passes the JSON schema', () => {
-  const allowedCounting = new Set(['calendar_days', 'eligible_weekdays']);
+  const allowedCounting = new Set(['calendar_days', 'eligible_weekdays', 'no_fixed_deadline']);
+  const allowedVerifiedLevels = new Set(['official_statute_text', 'justia_statute_text_corroborated']);
   for (const s of STATE_DATA) {
     assert.match(s.code, /^[A-Z]{2}$/, `${s.code} code format`);
     assert.equal(typeof s.state, 'string');
     assert.ok(s.state.length >= 4, `${s.code} state name`);
-    assert.equal(Number.isInteger(s.days), true, `${s.code} days is an integer`);
-    assert.ok(s.days >= 1 && s.days <= 90, `${s.code} days in range`);
     assert.ok(allowedCounting.has(s.counting), `${s.code} counting method`);
+    if (s.counting === 'no_fixed_deadline') {
+      assert.equal(s.days, null, `${s.code} has no fixed day count`);
+      assert.equal(s.additional_deadlines.length, 0, `${s.code} has no additional deadlines`);
+    } else {
+      assert.equal(Number.isInteger(s.days), true, `${s.code} days is an integer`);
+      assert.ok(s.days >= 1 && s.days <= 90, `${s.code} days in range`);
+    }
     assert.equal(typeof s.deadline_text, 'string');
     assert.ok(s.deadline_text.length > 5, `${s.code} deadline_text`);
     assert.equal(typeof s.summary, 'string');
@@ -99,6 +130,8 @@ test('every state record passes the JSON schema', () => {
     const url = new URL(s.source_url);
     assert.equal(url.protocol, 'https:', `${s.code} source_url is https`);
     assert.ok(!/\s/.test(s.source_url), `${s.code} source_url has no whitespace`);
+    assert.equal(s.verified_date, REVIEWED_DATE, `${s.code} verified_date`);
+    assert.ok(allowedVerifiedLevels.has(s.verified_level), `${s.code} verified_level`);
     assert.ok(Array.isArray(s.notes) && s.notes.length >= 1, `${s.code} notes array`);
     for (const note of s.notes) {
       assert.equal(typeof note, 'string');
@@ -113,6 +146,8 @@ test('every state record passes the JSON schema', () => {
       assert.ok(ex.label.length > 10, `${s.code} extra label`);
     }
   }
+  const noFixed = STATE_DATA.filter((s) => s.counting === 'no_fixed_deadline').map((s) => s.code).sort();
+  assert.deepEqual(noFixed, NO_FIXED_STATES);
 });
 
 test('source URLs are unique and point to known legal sources', () => {
@@ -134,12 +169,16 @@ test('STATE_INFO mirrors the JSON dataset field for field', () => {
     const info = STATE_INFO[s.code];
     assert.ok(info, `${s.code} present in STATE_INFO`);
     assert.equal(info.name, s.state);
+    assert.equal(info.slug, s.slug);
     assert.equal(info.days, s.days);
-    assert.equal(info.kind, s.counting === 'eligible_weekdays' ? 'az-workdays' : 'calendar');
+    const expectedKind = s.counting === 'eligible_weekdays' ? 'az-workdays' : s.counting === 'no_fixed_deadline' ? 'no-fixed' : 'calendar';
+    assert.equal(info.kind, expectedKind);
     assert.equal(info.deadlineText, s.deadline_text);
     assert.equal(info.short, s.summary);
     assert.equal(info.cite, s.citation);
     assert.equal(info.url, s.source_url);
+    assert.equal(info.verifiedDate, s.verified_date);
+    assert.equal(info.verifiedLevel, s.verified_level);
     assert.deepEqual([...info.conditions], s.notes);
     assert.equal(info.extras.length, s.additional_deadlines.length);
     assert.equal(Object.isFrozen(info), true);
@@ -147,14 +186,17 @@ test('STATE_INFO mirrors the JSON dataset field for field', () => {
   }
 });
 
-test('listStates returns the 15 states in dataset order as fresh copies', () => {
+test('listStates returns the 51 jurisdictions in dataset order as fresh copies', () => {
   const rows = listStates();
-  assert.equal(rows.length, 15);
+  assert.equal(rows.length, 51);
   assert.deepEqual(rows.map((r) => r.code), EXPECTED_STATES);
-  assert.equal(rows[1].citation, STATE_INFO.CA.cite);
-  assert.equal(rows[1].source_url, STATE_INFO.CA.url);
+  const ca = rows.find((r) => r.code === 'CA');
+  assert.equal(ca.slug, 'california');
+  assert.equal(ca.counting, 'calendar_days');
+  assert.equal(ca.citation, STATE_INFO.CA.cite);
+  assert.equal(ca.source_url, STATE_INFO.CA.url);
   rows[0].state = 'Changed';
-  assert.equal(STATE_INFO.AZ.name, 'Arizona');
+  assert.equal(STATE_INFO.AK.name, 'Alaska');
 });
 
 /* ================================================================== *
@@ -648,65 +690,94 @@ test('late fee copy text lists the rule, fee and total', () => {
  * ================================================================== */
 
 test('deposit deadlines: calendar-day states count from the move-out date', () => {
-  const cases = [
-    ['CA', '2027-01-05', 21],
-    ['TX', '2027-01-14', 30],
-    ['NY', '2026-12-29', 14],
-    ['FL', '2026-12-30', 15],
-    ['IL', '2027-01-14', 30],
-    ['PA', '2027-01-14', 30],
-    ['OH', '2027-01-14', 30],
-    ['GA', '2027-01-14', 30],
-    ['NC', '2027-01-14', 30],
-    ['NJ', '2027-01-14', 30],
-    ['WA', '2027-01-14', 30],
-    ['MA', '2027-01-14', 30],
-    ['CO', '2027-01-14', 30],
-    ['MI', '2027-01-14', 30]
-  ];
-  for (const [code, expectedISO, days] of cases) {
-    const d = computeDepositDeadline(code, '2026-12-15');
+  const start = '2026-12-15';
+  const startMs = parseISODate(start);
+  const sample = {
+    AL: '2027-02-13', CT: '2027-01-05', DC: '2027-01-29', DE: '2027-01-04', HI: '2026-12-29',
+    MT: '2026-12-25', OR: '2027-01-15', RI: '2027-01-04', VA: '2027-01-29', WV: '2027-02-13',
+    CA: '2027-01-05', TX: '2027-01-14', NY: '2026-12-29', FL: '2026-12-30'
+  };
+  for (const code of CALENDAR_STATES) {
+    const info = STATE_INFO[code];
+    const d = computeDepositDeadline(code, start);
     assert.equal(d.ok, true, code);
-    assert.equal(d.primaryISO, expectedISO, `${code} primary deadline`);
-    assert.equal(d.days, days, `${code} days`);
     assert.equal(d.kind, 'calendar', `${code} kind`);
+    assert.equal(d.days, info.days, `${code} days`);
+    assert.equal(d.primaryISO, isoFromMs(startMs + info.days * DAY_MS), `${code} primary deadline`);
+    assert.equal(d.primaryShort, fmtDateShort(d.primaryMs), `${code} primaryShort`);
+    assert.equal(d.primaryLong, fmtDateLong(d.primaryMs), `${code} primaryLong`);
     assert.equal(d.startShort, 'Dec 15, 2026');
     assert.equal(d.code, code);
     assert.equal(d.cite, STATE_INFO[code].cite);
     assert.equal(d.url, STATE_INFO[code].url);
+    assert.equal(d.spanDays, info.days);
+    assert.equal(d.skippedDays, 0);
     assert.ok(d.primaryMs > d.startMs);
+    if (sample[code]) assert.equal(d.primaryISO, sample[code], `${code} sample date`);
   }
 });
 
-test('deposit deadlines: additional deadlines for CO, FL, IL, MI and NC', () => {
-  const fl = computeDepositDeadline('FL', '2026-12-15');
-  assert.equal(fl.extras.length, 1);
-  assert.equal(fl.extras[0].dateISO, '2027-01-14');
-  assert.equal(fl.extras[0].days, 30);
-  assert.ok(fl.extras[0].label.includes('notice of intent'));
+test('deposit deadlines: additional deadlines (2026 amendments included)', () => {
+  const start = '2026-12-15';
+  const expectExtra = (code, days, iso) => {
+    const d = computeDepositDeadline(code, start);
+    assert.equal(d.extras.length, 1, `${code} extras length`);
+    assert.equal(d.extras[0].days, days, `${code} extra days`);
+    assert.equal(d.extras[0].dateISO, iso, `${code} extra date`);
+    assert.ok(d.extras[0].label.length > 10, `${code} extra label`);
+    assert.ok(d.extras[0].dateMs > d.primaryMs, `${code} extra after primary`);
+  };
+  expectExtra('AK', 30, '2027-01-14');
+  expectExtra('CO', 60, '2027-02-13');
+  expectExtra('DC', 75, '2027-02-28');
+  expectExtra('FL', 30, '2027-01-14');
+  expectExtra('ID', 30, '2027-01-14');
+  expectExtra('IL', 45, '2027-01-29');
+  expectExtra('LA', 45, '2027-01-29');
+  expectExtra('MI', 45, '2027-01-29');
+  expectExtra('MT', 30, '2027-01-14');
+  expectExtra('NC', 60, '2027-02-13');
+  expectExtra('SD', 45, '2027-01-29');
+  expectExtra('VT', 60, '2027-02-13');
+  expectExtra('WV', 75, '2027-02-28');
+  expectExtra('WY', 60, '2027-02-13');
 
-  const il = computeDepositDeadline('IL', '2026-12-15');
-  assert.equal(il.extras.length, 1);
-  assert.equal(il.extras[0].dateISO, '2027-01-29', '45 days');
-  assert.equal(il.extras[0].days, 45);
+  const withExtras = STATE_DATA.filter((s) => s.additional_deadlines.length > 0).map((s) => s.code).sort();
+  assert.deepEqual(withExtras, ['AK', 'CO', 'DC', 'FL', 'ID', 'IL', 'LA', 'MI', 'MT', 'NC', 'SD', 'VT', 'WV', 'WY']);
+  for (const s of STATE_DATA) {
+    if (s.additional_deadlines.length === 0) {
+      assert.equal(computeDepositDeadline(s.code, start).extras.length, 0, `${s.code} has no extra deadlines`);
+    }
+  }
+  // Florida's 30-day notice-of-intent label still carries its wording.
+  assert.ok(computeDepositDeadline('FL', start).extras[0].label.includes('notice of intent'));
+});
 
-  const nc = computeDepositDeadline('NC', '2026-12-15');
-  assert.equal(nc.extras.length, 1);
-  assert.equal(nc.extras[0].dateISO, '2027-02-13', '60 days');
-  assert.equal(nc.extras[0].days, 60);
-
-  const mi = computeDepositDeadline('MI', '2026-12-15');
-  assert.equal(mi.extras.length, 1);
-  assert.equal(mi.extras[0].dateISO, '2027-01-29', '45 days');
-  assert.equal(mi.extras[0].days, 45);
-
-  const co = computeDepositDeadline('CO', '2026-12-15');
-  assert.equal(co.extras.length, 1);
-  assert.equal(co.extras[0].dateISO, '2027-02-13', '60 days');
-  assert.equal(co.extras[0].days, 60);
-
-  for (const code of ['AZ', 'CA', 'GA', 'MA', 'NJ', 'NY', 'OH', 'PA', 'TX', 'WA']) {
-    assert.equal(computeDepositDeadline(code, '2026-12-15').extras.length, 0, `${code} has no extra deadlines`);
+test('deposit deadlines: Kentucky and Tennessee report no fixed statutory deadline', () => {
+  for (const code of NO_FIXED_STATES) {
+    const info = STATE_INFO[code];
+    assert.equal(info.kind, 'no-fixed', `${code} kind`);
+    assert.equal(info.days, null, `${code} days null`);
+    const d = computeDepositDeadline(code, '2026-12-15');
+    assert.equal(d.ok, true, code);
+    assert.equal(d.kind, 'no-fixed', `${code} result kind`);
+    assert.equal(d.days, null, `${code} result days`);
+    assert.equal(d.primaryMs, null, `${code} primaryMs`);
+    assert.equal(d.primaryISO, null, `${code} primaryISO`);
+    assert.equal(d.primaryShort, null, `${code} primaryShort`);
+    assert.equal(d.primaryLong, 'No fixed statutory deadline');
+    assert.equal(d.spanDays, null);
+    assert.equal(d.skippedDays, 0);
+    assert.deepEqual(d.extras, []);
+    assert.equal(d.startISO === undefined, true);
+    assert.equal(d.startShort, 'Dec 15, 2026');
+    assert.equal(d.deadlineText, info.deadlineText);
+    assert.equal(d.cite, info.cite);
+    assert.equal(d.url, info.url);
+    assert.equal(d.conditions, info.conditions);
+    const txt = depositCopyText(d);
+    assert.ok(txt.includes('no fixed statutory deadline'), `${code} copy text`);
+    assert.ok(txt.includes(info.cite), `${code} copy citation`);
   }
 });
 
@@ -720,6 +791,10 @@ test('deposit deadlines: every state matches its dataset entry and produces vali
     assert.equal(d.cite, info.cite);
     assert.equal(d.url, info.url);
     assert.deepEqual(d.conditions, info.conditions);
+    if (info.kind === 'no-fixed') {
+      assert.equal(d.primaryISO, null, `${code} no fixed deadline`);
+      continue;
+    }
     assert.match(d.primaryISO, /^\d{4}-\d{2}-\d{2}$/);
     assert.match(d.primaryShort, /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/);
     assert.match(d.primaryLong, /^[A-Z][a-z]+day, [A-Z][a-z]+ \d{1,2}, \d{4}$/);
@@ -803,6 +878,10 @@ test('deposit deadlines: every state computes valid future dates across sample d
     for (const iso of ['2026-01-01', '2026-02-28', '2026-12-15', '2027-07-03', '2027-12-31', '2028-02-29']) {
       const d = computeDepositDeadline(code, iso);
       assert.equal(d.ok, true, `${code} ${iso}`);
+      if (d.kind === 'no-fixed') {
+        assert.equal(d.primaryISO, null, `${code} ${iso} no fixed deadline`);
+        continue;
+      }
       assert.match(d.primaryISO, /^\d{4}-\d{2}-\d{2}$/);
       assert.ok(d.primaryMs > d.startMs, `${code} ${iso} deadline is in the future`);
       assert.ok(d.spanDays >= d.days, `${code} ${iso} span covers the required days`);
@@ -854,6 +933,12 @@ test('findStateByQuery resolves codes, names and combined queries', () => {
   assert.equal(findStateByQuery('New York'), 'NY');
   assert.equal(findStateByQuery('new york ny'), 'NY');
   assert.equal(findStateByQuery('North Carolina'), 'NC');
+  assert.equal(findStateByQuery('district-of-columbia'), 'DC');
+  assert.equal(findStateByQuery('district of columbia'), 'DC');
+  assert.equal(findStateByQuery('District of Columbia DC'), 'DC');
+  assert.equal(findStateByQuery('new-hampshire'), 'NH');
+  assert.equal(findStateByQuery('Kentucky'), 'KY');
+  assert.equal(findStateByQuery('tennessee'), 'TN');
   assert.equal(findStateByQuery('ZZ'), null);
   assert.equal(findStateByQuery(''), null);
   assert.equal(findStateByQuery(null), null);
@@ -891,6 +976,7 @@ test('index.html state data matches the JSON dataset exactly', () => {
     const inline = api.STATE_INFO[code];
     const ours = STATE_INFO[code];
     assert.equal(inline.name, ours.name, `${code} name`);
+    assert.equal(inline.slug, ours.slug, `${code} slug`);
     assert.equal(inline.days, ours.days, `${code} days`);
     assert.equal(inline.kind, ours.kind, `${code} kind`);
     assert.equal(inline.deadlineText, ours.deadlineText, `${code} deadlineText`);
@@ -960,44 +1046,50 @@ test('index.html inline engine gives identical results to src/calculators.js', (
   assert.deepEqual(computeDepositDeadline('zz', '2026-12-15'), { ok: false, error: 'Choose a state from the list.' });
 });
 
-test('index.html summary table matches the JSON dataset (15 rows, citations and source links)', () => {
+test('index.html summary table matches the JSON dataset (51 rows, state page links, citations and source links)', () => {
   const htmlPath = fileURLToPath(new URL('../index.html', import.meta.url));
   const html = fs.readFileSync(htmlPath, 'utf8');
-  const rowRe = /<tr><th scope="row">([^<]+)<\/th><td class="days-cell">([^<]+)<\/td><td>([^<]+)<\/td><td>(.*?)<\/td><\/tr>/g;
+  const rowRe = /<tr><th scope="row"><a href="([^"]+)">([^<]+)<\/a><\/th><td class="days-cell">([^<]+)<\/td><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g;
   const rows = [...html.matchAll(rowRe)];
-  assert.equal(rows.length, 15, 'table has 15 state rows');
+  assert.equal(rows.length, 51, 'table has 51 state rows');
 
   const decode = (s) =>
     s
       .replace(/&amp;/g, '&')
       .replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>')
-      .replace(/&#39;/g, "'")
+      .replace(/&#x27;|&#39;/g, "'")
       .replace(/&quot;/g, '"');
 
+  const seen = new Set();
   rows.forEach((m, i) => {
-    const label = decode(m[1]);
+    const href = decode(m[1]);
+    const label = decode(m[2]);
     const codeMatch = label.match(/\(([A-Z]{2})\)$/);
     assert.ok(codeMatch, `row ${i + 1} label carries a state code: ${label}`);
     const s = STATE_DATA.find((x) => x.code === codeMatch[1]);
     assert.ok(s, `row ${i + 1} code is in the dataset`);
+    seen.add(s.code);
     assert.equal(label, `${s.state} (${s.code})`, `row ${i + 1} state label`);
-    assert.equal(decode(m[3]), s.summary, `${s.code} summary`);
-    assert.match(decode(m[2]), new RegExp(`${s.days} days?`), `${s.code} days column mentions ${s.days}`);
-    const statuteCell = m[4];
+    assert.equal(href, `https://calc.lxp4.dpdns.org/deposit/${s.slug}`, `${s.code} links to its state guide`);
+    assert.equal(decode(m[4]), s.summary, `${s.code} summary`);
+    if (s.counting === 'no_fixed_deadline') {
+      assert.match(decode(m[3]), /No fixed deadline/, `${s.code} days cell says no fixed deadline`);
+    } else {
+      assert.match(decode(m[3]), new RegExp(`${s.days} days?`), `${s.code} days column mentions ${s.days}`);
+    }
+    const statuteCell = m[5];
     const firstLink = statuteCell.match(/<a href="([^"]+)"/);
     assert.ok(firstLink, `${s.code} statute cell has a link`);
-    assert.equal(decode(firstLink[1]), s.source_url, `${s.code} first source link`);
+    assert.equal(decode(firstLink[1]), s.source_url, `${s.code} source link`);
     const rowCite = decode(statuteCell.replace(/<[^>]+>/g, '')).trim();
-    assert.ok(rowCite.length > 0, `${s.code} statute cell has citation text`);
-    const numbers = rowCite.match(/\d[\d.\-:]*/g) || [];
-    assert.ok(numbers.length >= 1, `${s.code} row cites a section number`);
-    for (const n of numbers) {
-      assert.ok(s.citation.includes(n), `${s.code} citation contains section ${n}`);
-    }
-    const firstWord = rowCite.split(/[\s.§]/)[0];
-    assert.ok(s.citation.includes(firstWord), `${s.code} citation starts with the same source abbreviation`);
+    assert.equal(rowCite, s.citation, `${s.code} row citation`);
   });
+  assert.equal(seen.size, 51, 'every jurisdiction appears once in the table');
+
+  const names = rows.map((m) => decode(m[2]).replace(/ \([A-Z]{2}\)$/, ''));
+  const sorted = [...names].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+  assert.deepEqual(names, sorted, 'table rows are sorted by state name');
 });
 
 test('index.html is a self-contained, zero-dependency page with accessible structure', () => {
@@ -1014,4 +1106,6 @@ test('index.html is a self-contained, zero-dependency page with accessible struc
   assert.ok(!/<script[^>]+src=["']https?:/.test(html), 'no remote script URLs');
   assert.ok(html.includes('not legal advice'), 'legal disclaimer present');
   assert.ok(html.includes('nylstudio.gumroad.com'), 'affiliation link disclosed in the page footer');
+  assert.ok(html.includes('50 states + D.C.'), 'page copy reflects the 51-jurisdiction coverage');
+  assert.equal((html.match(/<option value="[A-Z]{2}"/g) || []).length, 51, 'state dropdown has 51 options');
 });

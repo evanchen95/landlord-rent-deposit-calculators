@@ -11,7 +11,7 @@ import dataset from '../data/security-deposit-deadlines.json' with { type: 'json
 
 /** @typedef {'actual' | '30' | '365'} ProrationBasis */
 /** @typedef {'fixed' | 'percent' | 'daily'} LateFeeRule */
-/** @typedef {'calendar' | 'az-workdays'} DeadlineKind */
+/** @typedef {'calendar' | 'az-workdays' | 'no-fixed'} DeadlineKind */
 
 /**
  * @typedef {object} ProrationLine
@@ -80,16 +80,16 @@ import dataset from '../data/security-deposit-deadlines.json' with { type: 'json
  * @property {true} ok
  * @property {string} code
  * @property {string} name
- * @property {number} days
+ * @property {number | null} days
  * @property {DeadlineKind} kind
  * @property {string} deadlineText
- * @property {number} primaryMs
- * @property {string} primaryISO
- * @property {string} primaryShort
+ * @property {number | null} primaryMs
+ * @property {string | null} primaryISO
+ * @property {string | null} primaryShort
  * @property {string} primaryLong
  * @property {number} startMs
  * @property {string} startShort
- * @property {number} spanDays
+ * @property {number | null} spanDays
  * @property {number} skippedDays
  * @property {DepositExtra[]} extras
  * @property {string[]} conditions
@@ -123,8 +123,11 @@ export const LATE_FEE_RULE_NAMES = Object.freeze({
 /** Raw dataset (metadata + states array) as shipped in data/. */
 export const DATASET = dataset;
 
-/** The 15 state records, in dataset order (frozen). */
+/** The 51 jurisdiction records (50 states + D.C.), in dataset order (frozen). */
 export const STATE_DATA = Object.freeze(dataset.states);
+
+/** Path prefix for the one-page-per-state guides on the hosted site. */
+export const STATE_PAGE_PREFIX = '/deposit/';
 
 /** Dataset-level metadata: last_reviewed, disclaimer, license, ... */
 export const DATA_META = Object.freeze(dataset.meta);
@@ -140,12 +143,57 @@ export const STATE_CODES = Object.freeze(dataset.states.map((s) => s.code));
  * Keys are two-letter state codes.
  *
  * @type {Readonly<Record<string, {
- *   name: string, days: number, kind: DeadlineKind, deadlineText: string,
+ *   name: string, slug: string, days: number | null, kind: DeadlineKind, deadlineText: string,
  *   short: string, cite: string, url: string, conditions: string[],
- *   extras: { days: number, kind: DeadlineKind, label: string }[]
+ *   extras: { days: number, kind: DeadlineKind, label: string }[],
+ *   verifiedDate: string, verifiedLevel: string
  * }>>}
  */
 export const STATE_INFO = Object.freeze(buildStateInfo(dataset.states));
+
+/**
+ * Map from URL slug (e.g. "district-of-columbia") to state code ("DC").
+ *
+ * @type {Readonly<Record<string, string>>}
+ */
+export const STATE_BY_SLUG = Object.freeze(
+  Object.fromEntries(dataset.states.map((s) => [s.slug, s.code]))
+);
+
+/**
+ * Turn a state name into the URL slug used for its guide page.
+ *
+ * @param {string} name e.g. "District of Columbia"
+ * @returns {string} e.g. "district-of-columbia"
+ */
+export function stateSlug(name) {
+  return String(name)
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Path of the hosted one-page-per-state guide for a state code.
+ *
+ * @param {string} stateCode Two-letter state code
+ * @returns {string | null} e.g. "/deposit/california", or null for an unknown code
+ */
+export function statePagePath(stateCode) {
+  const info = STATE_INFO[String(stateCode || '').trim().toUpperCase()];
+  return info ? STATE_PAGE_PREFIX + info.slug : null;
+}
+
+/**
+ * @param {string} countingRaw 'calendar_days' | 'eligible_weekdays' | 'no_fixed_deadline'
+ * @returns {DeadlineKind}
+ */
+function deadlineKind(countingRaw) {
+  if (countingRaw === 'eligible_weekdays') return 'az-workdays';
+  if (countingRaw === 'no_fixed_deadline') return 'no-fixed';
+  return 'calendar';
+}
 
 /**
  * @param {Array<Record<string, any>>} states
@@ -156,8 +204,9 @@ function buildStateInfo(states) {
   for (const s of states) {
     map[s.code] = Object.freeze({
       name: s.state,
+      slug: s.slug,
       days: s.days,
-      kind: s.counting === 'eligible_weekdays' ? 'az-workdays' : 'calendar',
+      kind: deadlineKind(s.counting),
       deadlineText: s.deadline_text,
       short: s.summary,
       cite: s.citation,
@@ -166,10 +215,12 @@ function buildStateInfo(states) {
       extras: Object.freeze(
         s.additional_deadlines.map((d) => ({
           days: d.days,
-          kind: d.counting === 'eligible_weekdays' ? 'az-workdays' : 'calendar',
+          kind: deadlineKind(d.counting),
           label: d.label
         }))
-      )
+      ),
+      verifiedDate: s.verified_date,
+      verifiedLevel: s.verified_level
     });
   }
   return map;
@@ -631,10 +682,12 @@ export function addAzDays(startMs, count) {
 }
 
 /**
- * Compute the security deposit return deadline for one of the 15 states in
- * data/security-deposit-deadlines.json. The clock starts on move-outISO
- * (day 0); all states count calendar days except Arizona, which counts
- * 14 eligible weekdays (skipping weekends and legal holidays).
+ * Compute the security deposit return deadline for one of the 51 jurisdictions
+ * in data/security-deposit-deadlines.json. The clock starts on moveOutISO
+ * (day 0). Most states count calendar days; Arizona counts 14 eligible
+ * weekdays (skipping weekends and legal holidays); Kentucky and Tennessee have
+ * no fixed deadline in the statute, so their result carries `kind: 'no-fixed'`
+ * with null dates.
  *
  * @param {string} stateCode Two-letter state code (case-insensitive)
  * @param {string} moveOutISO Date keys were returned / premises vacated, YYYY-MM-DD
@@ -647,14 +700,37 @@ export function computeDepositDeadline(stateCode, moveOutISO) {
   const startMs = parseISODate(moveOutISO);
   if (startMs === null) return { ok: false, error: 'Enter a valid move-out date.' };
 
+  if (info.kind === 'no-fixed') {
+    return {
+      ok: true,
+      code,
+      name: info.name,
+      days: null,
+      kind: 'no-fixed',
+      deadlineText: info.deadlineText,
+      primaryMs: null,
+      primaryISO: null,
+      primaryShort: null,
+      primaryLong: 'No fixed statutory deadline',
+      startMs,
+      startShort: fmtDateShort(startMs),
+      spanDays: null,
+      skippedDays: 0,
+      extras: [],
+      conditions: info.conditions,
+      cite: info.cite,
+      url: info.url
+    };
+  }
+
   let primaryMs;
   let skipped = 0;
   if (info.kind === 'az-workdays') {
-    const az = addAzDays(startMs, info.days);
+    const az = addAzDays(startMs, /** @type {number} */ (info.days));
     primaryMs = az.dateMs;
     skipped = az.skipped;
   } else {
-    primaryMs = startMs + info.days * DAY_MS;
+    primaryMs = startMs + /** @type {number} */ (info.days) * DAY_MS;
   }
 
   /** @type {DepositExtra[]} */
@@ -705,7 +781,11 @@ export function depositCopyText(res) {
   const out = [];
   out.push(res.name + ' security deposit return deadline');
   out.push('Keys returned / move-out date: ' + res.startShort);
-  out.push('Deadline: ' + res.primaryLong + ' (' + res.deadlineText + ')');
+  if (res.kind === 'no-fixed') {
+    out.push('Deadline: no fixed statutory deadline — ' + res.deadlineText);
+  } else {
+    out.push('Deadline: ' + res.primaryLong + ' (' + res.deadlineText + ')');
+  }
   if (res.kind === 'az-workdays') {
     out.push('Calendar span: ' + res.spanDays + ' days (' + res.skippedDays + ' weekend/holiday days skipped)');
   }
@@ -727,7 +807,12 @@ export function findStateByQuery(q) {
   const query = String(q).trim().toLowerCase();
   if (STATE_INFO[query.toUpperCase()]) return query.toUpperCase();
   for (const k of Object.keys(STATE_INFO)) {
-    if (STATE_INFO[k].name.toLowerCase() === query || (STATE_INFO[k].name + ' ' + k).toLowerCase() === query) return k;
+    if (
+      STATE_INFO[k].name.toLowerCase() === query ||
+      (STATE_INFO[k].name + ' ' + k).toLowerCase() === query ||
+      STATE_INFO[k].slug === query
+    )
+      return k;
   }
   return null;
 }
@@ -735,13 +820,15 @@ export function findStateByQuery(q) {
 /**
  * Compact list of states in the dataset, for building menus or tables.
  *
- * @returns {{ code: string, state: string, days: number, citation: string, source_url: string }[]}
+ * @returns {{ code: string, state: string, slug: string, days: number | null, counting: string, citation: string, source_url: string }[]}
  */
 export function listStates() {
   return dataset.states.map((s) => ({
     code: s.code,
     state: s.state,
+    slug: s.slug,
     days: s.days,
+    counting: s.counting,
     citation: s.citation,
     source_url: s.source_url
   }));

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prorated Rent Calculator, Late Fee Estimator &amp; Security Deposit Deadline by State</title>
-<meta name="description" content="Free calculators for small landlords: prorated rent (actual days, 30-day or 365-day basis), late fee estimator, and security deposit return deadlines for 15 U.S. states. No sign-up, no ads.">
+<meta name="description" content="Free calculators for small landlords: prorated rent (actual days, 30-day or 365-day basis), late fee estimator, and security deposit return deadlines for all 50 U.S. states and Washington, D.C. No sign-up, no ads.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free Rent &amp; Security Deposit Calculators for Landlords">
-<meta property="og:description" content="Prorated rent calculator, late fee estimator, and security deposit return deadline lookup for 15 states — from Nyl Studio.">
+<meta property="og:description" content="Prorated rent calculator, late fee estimator, and security deposit return deadline lookup for all 50 states and D.C. — from Nyl Studio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M8 21 16 9l8 12z' fill='%23ffffff'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -19,7 +19,7 @@
   "operatingSystem": "Any modern web browser",
   "browserRequirements": "Requires JavaScript",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Free single-page calculators for small landlords: prorated rent, late fee estimation, and security deposit return deadlines for 15 U.S. states."
+  "description": "Free single-page calculators for small landlords: prorated rent, late fee estimation, and security deposit return deadlines for all 50 U.S. states and the District of Columbia."
 }
 </script>
 <style>
@@ -193,7 +193,7 @@
     <ul class="badges">
       <li>No account needed</li>
       <li>Works offline</li>
-      <li>15 states with statute citations</li>
+      <li>50 states + D.C. with statute citations</li>
     </ul>
   </div>
 </header>
@@ -210,7 +210,7 @@
     </button>
     <button type="button" role="tab" id="tab-deposit" aria-controls="panel-deposit" aria-selected="false" tabindex="-1">
       Deposit Deadline
-      <span class="tab-sub">15 state deadlines</span>
+      <span class="tab-sub">50 states + D.C.</span>
     </button>
   </div>
 
@@ -361,21 +361,57 @@
         <div class="field">
           <label for="d-state">State</label>
           <select id="d-state" name="d-state">
+            <option value="AL">Alabama — 60 days</option>
+            <option value="AK">Alaska — 14 days / 30 days</option>
             <option value="AZ">Arizona — 14 days (excl. weekends/holidays)</option>
+            <option value="AR">Arkansas — 60 days</option>
             <option value="CA" selected>California — 21 days</option>
-            <option value="CO">Colorado — 30 days (lease up to 60)</option>
-            <option value="FL">Florida — 15 days / 30-day claim notice</option>
+            <option value="CO">Colorado — 30 days / 60 days</option>
+            <option value="CT">Connecticut — 21 days</option>
+            <option value="DE">Delaware — 20 days</option>
+            <option value="DC">District of Columbia — 45 days / 75 days</option>
+            <option value="FL">Florida — 15 days / 30 days</option>
             <option value="GA">Georgia — 30 days</option>
-            <option value="IL">Illinois — 30 days (45 if no statement)</option>
+            <option value="HI">Hawaii — 14 days</option>
+            <option value="ID">Idaho — 21 days / 30 days</option>
+            <option value="IL">Illinois — 30 days / 45 days</option>
+            <option value="IN">Indiana — 45 days</option>
+            <option value="IA">Iowa — 30 days</option>
+            <option value="KS">Kansas — 30 days</option>
+            <option value="KY">Kentucky — no fixed deadline (statute)</option>
+            <option value="LA">Louisiana — 30 days / 45 days</option>
+            <option value="ME">Maine — 30 days</option>
+            <option value="MD">Maryland — 45 days</option>
             <option value="MA">Massachusetts — 30 days</option>
-            <option value="MI">Michigan — 30-day notice / 45 days</option>
-            <option value="NC">North Carolina — 30 days (final 60)</option>
+            <option value="MI">Michigan — 30 days / 45 days</option>
+            <option value="MN">Minnesota — 21 days</option>
+            <option value="MS">Mississippi — 45 days</option>
+            <option value="MO">Missouri — 30 days</option>
+            <option value="MT">Montana — 10 days / 30 days</option>
+            <option value="NE">Nebraska — 14 days</option>
+            <option value="NV">Nevada — 30 days</option>
+            <option value="NH">New Hampshire — 30 days</option>
             <option value="NJ">New Jersey — 30 days</option>
+            <option value="NM">New Mexico — 30 days</option>
             <option value="NY">New York — 14 days</option>
+            <option value="NC">North Carolina — 30 days / 60 days</option>
+            <option value="ND">North Dakota — 30 days</option>
             <option value="OH">Ohio — 30 days</option>
+            <option value="OK">Oklahoma — 45 days</option>
+            <option value="OR">Oregon — 31 days</option>
             <option value="PA">Pennsylvania — 30 days</option>
+            <option value="RI">Rhode Island — 20 days</option>
+            <option value="SC">South Carolina — 30 days</option>
+            <option value="SD">South Dakota — 21 days / 45 days</option>
+            <option value="TN">Tennessee — no fixed deadline (statute)</option>
             <option value="TX">Texas — 30 days</option>
+            <option value="UT">Utah — 30 days</option>
+            <option value="VT">Vermont — 14 days / 60 days</option>
+            <option value="VA">Virginia — 45 days</option>
             <option value="WA">Washington — 30 days</option>
+            <option value="WV">West Virginia — 60 days / 75 days</option>
+            <option value="WI">Wisconsin — 21 days</option>
+            <option value="WY">Wyoming — 30 days / 60 days</option>
           </select>
         </div>
         <div class="field">
@@ -405,6 +441,16 @@
         <li><strong>Texas, Pennsylvania, Ohio:</strong> the tenant must give a written forwarding address — without it, the clock or the landlord's liability is affected (each state differs; see the table).</li>
         <li><strong>New York:</strong> 14 days for non-rent-stabilized units; rent-regulated units are covered by separate rules. Missing the deadline forfeits the right to keep any of the deposit.</li>
         <li><strong>Massachusetts:</strong> if the tenant breaks a written lease and leaves early, the 30 days runs from the end of the lease.</li>
+        <li><strong>District of Columbia:</strong> 45 days to refund or to send a notice of intent to withhold; after that notice the landlord has 30 more days (day 75) to itemize and refund the balance (14 DCMR §§ 309.1–309.2).</li>
+        <li><strong>Connecticut:</strong> 21 days since October 1, 2023 (P.A. 23-207 cut it from 30 days); if the tenant gives a written forwarding address later, the deadline is 15 days after that, whichever is later.</li>
+        <li><strong>Alaska, Montana, Idaho, South Dakota:</strong> shorter deadline if nothing is deducted (AK 14 / 30 days; MT 10 / 30 days; ID 21 / up to 30 days; SD 21 days since 2026, was 14).</li>
+        <li><strong>Louisiana:</strong> one month after the lease ends (shown as 30 days); since August 1, 2026 (Act 63) an itemized statement may be sent up to 15 days after the one-month date.</li>
+        <li><strong>Maine:</strong> 30 days at most under a written lease (the lease may set less); 21 days for a tenancy at will.</li>
+        <li><strong>Kansas:</strong> balance due within 14 days after the deductions are determined, and never more than 30 days after termination, possession and tenant demand.</li>
+        <li><strong>Kentucky and Tennessee:</strong> their statutes set no fixed number of days to return a deposit (KY's URLTA section applies only where a city or county adopted it; TN's only in counties over 75,000). Both pages explain the refund-notice and 60-day rules that do apply.</li>
+        <li><strong>West Virginia:</strong> within 60 days after the tenancy ends, or 45 days after a new tenant moves in (whichever is shorter); 15 extra days to itemize if a third-party contractor is needed.</li>
+        <li><strong>Wyoming:</strong> 30 days after termination (or 15 days after the new address, whichever is later), extended by 30 days if there is damage.</li>
+        <li><strong>Others in short:</strong> Delaware 20 · Rhode Island 20 · Minnesota 21 · Wisconsin 21 · New Mexico 30 · North Dakota 30 · Utah 30 · Virginia 45 · Maryland 45 · Oklahoma 45 · Indiana 45 · Mississippi 45 · Oregon 31 · Arkansas 60 · Alabama 60 · Hawaii 14 · Vermont 14 (60 for seasonal).</li>
       </ul>
     </details>
   </section>
@@ -412,7 +458,7 @@
   <!-- ============ STATE TABLE ============ -->
   <section class="section-block" aria-labelledby="state-table-title">
     <h2 id="state-table-title">Security deposit return deadlines by state</h2>
-    <p>Summary of the 15 states in the lookup. Each row links to the statute the calculator uses. Reviewed December 25, 2026.</p>
+    <p>Summary of all 50 states and the District of Columbia in the lookup. Each state links to its own guide page (deadline, conditions and a calculator pre-set to that state) and to the statute the calculator uses. Reviewed December 25, 2026.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Security deposit return deadline table, scroll horizontally if needed">
       <table>
         <caption>Deadline is measured from the tenant vacating and returning possession unless noted otherwise.</caption>
@@ -425,25 +471,61 @@
           </tr>
         </thead>
         <tbody id="state-table-body">
-          <tr><th scope="row">Arizona (AZ)</th><td class="days-cell">14 days*</td><td>Excludes weekends &amp; legal holidays; after termination, possession and tenant demand; itemized list</td><td><a href="https://www.azleg.gov/ars/33/01321.htm" rel="noopener">A.R.S. § 33-1321</a></td></tr>
-          <tr><th scope="row">California (CA)</th><td class="days-cell">21 days</td><td>Itemized statement; receipts for deductions over $125; 14 days for late repair receipts</td><td><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&amp;sectionNum=1950.5." rel="noopener">Cal. Civ. Code § 1950.5</a></td></tr>
-          <tr><th scope="row">Colorado (CO)</th><td class="days-cell">30 days</td><td>Lease may extend to 60 days; written reasons + documentation</td><td><a href="https://law.justia.com/codes/colorado/title-38/tenants-and-landlords/article-12/part-1/section-38-12-103/" rel="noopener">C.R.S. § 38-12-103</a></td></tr>
-          <tr><th scope="row">Florida (FL)</th><td class="days-cell">15 days / 30 days</td><td>15 days if no claim; 30 days to send notice of intent to withhold; tenant has 15 days to object</td><td><a href="https://www.flsenate.gov/Laws/Statutes/2026/083.49" rel="noopener">Fla. Stat. § 83.49</a></td></tr>
-          <tr><th scope="row">Georgia (GA)</th><td class="days-cell">30 days</td><td>Written statement of exact reasons; mail to last known address; 3-day inspection rule for 10+ units</td><td><a href="https://law.justia.com/codes/georgia/title-44/chapter-7/article-2/section-44-7-34/" rel="noopener">O.C.G.A. § 44-7-34</a></td></tr>
-          <tr><th scope="row">Illinois (IL)</th><td class="days-cell">30 days / 45 days</td><td>30 days itemized statement with receipts; 45 days full refund if no statement; all lessors since 2024</td><td><a href="https://www.ilga.gov/documents/legislation/ilcs/documents/076507100K1.htm" rel="noopener">765 ILCS 710/1</a></td></tr>
-          <tr><th scope="row">Massachusetts (MA)</th><td class="days-cell">30 days</td><td>Sworn itemized list + receipts; if tenant breaks lease, clock runs from lease end</td><td><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B" rel="noopener">M.G.L. c. 186 § 15B</a></td></tr>
-          <tr><th scope="row">Michigan (MI)</th><td class="days-cell">30 days / 45 days</td><td>30-day notice of damages; 45 days to return balance or sue; 4-day forwarding address; e-transfer allowed (2026)</td><td><a href="https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-609" rel="noopener">MCL 554.609</a>; <a href="https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-613" rel="noopener">554.613</a></td></tr>
-          <tr><th scope="row">New Jersey (NJ)</th><td class="days-cell">30 days</td><td>Deposit + interest; itemized deductions; broken lease: clock starts at re-rental or lease end</td><td><a href="https://law.justia.com/codes/new-jersey/title-46/section-46-8-21-1/" rel="noopener">N.J.S.A. 46:8-21.1</a></td></tr>
-          <tr><th scope="row">New York (NY)</th><td class="days-cell">14 days</td><td>Itemized statement; late = forfeits right to retain; non-rent-stabilized units</td><td><a href="https://www.nysenate.gov/legislation/laws/GOB/7-108" rel="noopener">N.Y. Gen. Oblig. Law § 7-108</a></td></tr>
-          <tr><th scope="row">North Carolina (NC)</th><td class="days-cell">30 days (60 final)</td><td>Interim accounting at 30 days and final at 60 if claim undetermined; hold 6 months if address unknown</td><td><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html" rel="noopener">N.C.G.S. § 42-52</a></td></tr>
-          <tr><th scope="row">Ohio (OH)</th><td class="days-cell">30 days</td><td>Itemized written notice + amount due; tenant must give written forwarding address</td><td><a href="https://codes.ohio.gov/ohio-revised-code/section-5321.16" rel="noopener">Ohio Rev. Code § 5321.16</a></td></tr>
-          <tr><th scope="row">Pennsylvania (PA)</th><td class="days-cell">30 days</td><td>Lease end or surrender, whichever first; tenant must give new address in writing</td><td><a href="https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0020.005.000.012.000..HTM" rel="noopener">68 P.S. § 250.512</a></td></tr>
-          <tr><th scope="row">Texas (TX)</th><td class="days-cell">30 days</td><td>Runs from surrender; tenant must give written forwarding address; itemized deductions</td><td><a href="https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm" rel="noopener">Tex. Prop. Code § 92.103</a></td></tr>
-          <tr><th scope="row">Washington (WA)</th><td class="days-cell">30 days</td><td>Statement + invoices; full deposit liability if late; 30 days since 2023 (was 21)</td><td><a href="https://app.leg.wa.gov/RCW/default.aspx?Cite=59.18.280" rel="noopener">RCW 59.18.280</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/alabama">Alabama (AL)</a></th><td class="days-cell">60 days</td><td>60-day refund or itemized notice; written forwarding address requested; first-class mail allowed; double damages if late</td><td><a href="https://alaleg.gov/code-of-alabama?section=35-9A-201" rel="noopener">Ala. Code § 35-9A-201(b)-(c)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/alaska">Alaska (AK)</a></th><td class="days-cell">14 days / 30 days</td><td>14 days with proper notice; 30 days if damages deducted or no proper notice; itemized written notice mailed to last known address</td><td><a href="https://www.akleg.gov/basis/statutes.asp?media=print&amp;secEnd=34.03.070&amp;secStart=34.03.070" rel="noopener">Alaska Stat. § 34.03.070(g)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/arizona">Arizona (AZ)</a></th><td class="days-cell">14 days*</td><td>Excludes weekends &amp; legal holidays; after termination, possession and tenant demand; itemized list</td><td><a href="https://www.azleg.gov/ars/33/01321.htm" rel="noopener">A.R.S. § 33-1321(D)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/arkansas">Arkansas (AR)</a></th><td class="days-cell">60 days</td><td>60-day refund or itemized notice; first-class mail to last known address; unclaimed payment becomes landlord&#x27;s after 180 days</td><td><a href="https://law.justia.com/codes/arkansas/title-18/subtitle-2/chapter-16/subchapter-3/section-18-16-305/" rel="noopener">Ark. Code Ann. § 18-16-305</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/california">California (CA)</a></th><td class="days-cell">21 days</td><td>Itemized statement; receipts for deductions over $125; 14 days for late repair receipts</td><td><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&amp;sectionNum=1950.5." rel="noopener">Cal. Civ. Code § 1950.5</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/colorado">Colorado (CO)</a></th><td class="days-cell">30 days / 60 days</td><td>Lease may extend to 60 days; written reasons + documentation</td><td><a href="https://law.justia.com/codes/colorado/title-38/tenants-and-landlords/article-12/part-1/section-38-12-103/" rel="noopener">C.R.S. § 38-12-103(1)(a)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/connecticut">Connecticut (CT)</a></th><td class="days-cell">21 days</td><td>21 days (or 15 days after written forwarding address, if later); deposit plus interest; itemized damages statement; 2x penalty</td><td><a href="https://www.cga.ct.gov/current/pub/chap_831.htm" rel="noopener">Conn. Gen. Stat. § 47a-21(d)(2)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/delaware">Delaware (DE)</a></th><td class="days-cell">20 days</td><td>20 days; deposit in escrow; itemized damages list + balance; tenant has 10 days to object; double damages if late</td><td><a href="https://delcode.delaware.gov/title25/c055/" rel="noopener">25 Del. C. § 5514(e)-(f)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/district-of-columbia">District of Columbia (DC)</a></th><td class="days-cell">45 days / 75 days</td><td>45 days to refund or send withholding notice; 30 more days to itemize and refund; interest for 12+ month tenancies; 3x if bad faith</td><td><a href="https://code.dccouncil.gov/us/dc/council/code/sections/42-3502.17" rel="noopener">D.C. Code § 42-3502.17(e); 14 DCMR § 309.1–309.2</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/florida">Florida (FL)</a></th><td class="days-cell">15 days / 30 days</td><td>15 days if no claim; 30 days to send notice of intent to withhold; tenant has 15 days to object</td><td><a href="https://www.flsenate.gov/Laws/Statutes/2026/083.49" rel="noopener">Fla. Stat. § 83.49(3)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/georgia">Georgia (GA)</a></th><td class="days-cell">30 days</td><td>Written statement of exact reasons; mail to last known address; 3-day inspection rule for 10+ units</td><td><a href="https://law.justia.com/codes/georgia/title-44/chapter-7/article-2/section-44-7-34/" rel="noopener">O.C.G.A. § 44-7-34</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/hawaii">Hawaii (HI)</a></th><td class="days-cell">14 days</td><td>14 days; itemized notice with receipts or estimates; postmark by day 14 counts; late = return the entire deposit</td><td><a href="https://www.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0044.htm" rel="noopener">Haw. Rev. Stat. § 521-44(c)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/idaho">Idaho (ID)</a></th><td class="days-cell">21 days / 30 days</td><td>21 days by default (30 if the agreement sets a longer time); signed itemized statement if anything is withheld; no wear-and-tear deductions</td><td><a href="https://legislature.idaho.gov/statutesrules/idstat/title6/t6ch3/sect6-321/" rel="noopener">Idaho Code § 6-321(2)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/illinois">Illinois (IL)</a></th><td class="days-cell">30 days / 45 days</td><td>30 days itemized statement with receipts; 45 days full refund if no statement; all lessors since 2024</td><td><a href="https://www.ilga.gov/documents/legislation/ilcs/documents/076507100K1.htm" rel="noopener">765 ILCS 710/1</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/indiana">Indiana (IN)</a></th><td class="days-cell">45 days</td><td>45 days after termination and possession; tolled until the tenant gives a written mailing address; itemized notice + amount due</td><td><a href="https://iga.in.gov/ic/2026/Title_32/Article_31/Chapter_3.pdf" rel="noopener">Ind. Code § 32-31-3-12(a)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/iowa">Iowa (IA)</a></th><td class="days-cell">30 days</td><td>30 days after termination and receipt of the tenant&#x27;s mailing address; itemized reasons; forfeits the right to withhold if late</td><td><a href="https://www.legis.iowa.gov/docs/code/562A.12.pdf" rel="noopener">Iowa Code § 562A.12(3)-(4)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/kansas">Kansas (KS)</a></th><td class="days-cell">30 days</td><td>30 days max after termination, possession and tenant demand; balance within 14 days of determining deductions; 1.5x penalty</td><td><a href="https://ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html" rel="noopener">Kan. Stat. § 58-2550(b)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/kentucky">Kentucky (KY)</a></th><td class="days-cell">No fixed deadline</td><td>No fixed deadline (URLTA areas: refund notice, unclaimed after 60 days); separate account + signed move-in/move-out damage lists</td><td><a href="https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=35733" rel="noopener">Ky. Rev. Stat. § 383.580(3),(7)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/louisiana">Louisiana (LA)</a></th><td class="days-cell">30 days / 45 days</td><td>1 month (about 30 days) after the lease ends; if withholding, itemized statement within 1 month or 15 days after; tenant gives forwarding address</td><td><a href="https://legis.la.gov/Legis/Law.aspx?d=107468" rel="noopener">La. R.S. § 9:3251(A)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/maine">Maine (ME)</a></th><td class="days-cell">30 days</td><td>30 days max under a written lease (per its terms); 21 days for a tenancy at will; forfeits the right to withhold if late</td><td><a href="https://www.legislature.maine.gov/legis/statutes/14/title14sec6033.html" rel="noopener">14 M.R.S. § 6033(2)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/maryland">Maryland (MD)</a></th><td class="days-cell">45 days</td><td>45 days with interest; itemized damages list within 45 days; up to 3x penalty; evicted or abandoning tenants must request in writing</td><td><a href="https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&amp;enactments=false&amp;section=8-203" rel="noopener">Md. Code, Real Prop. § 8-203(e)-(g)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/massachusetts">Massachusetts (MA)</a></th><td class="days-cell">30 days</td><td>Sworn itemized list + receipts; if tenant breaks lease, clock runs from lease end</td><td><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B" rel="noopener">M.G.L. c. 186, § 15B(4)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/michigan">Michigan (MI)</a></th><td class="days-cell">30 days / 45 days</td><td>30-day notice of damages; 45 days to return balance or sue; 4-day forwarding address; e-transfer allowed (2026)</td><td><a href="https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-609" rel="noopener">MCL 554.609; MCL 554.613</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/minnesota">Minnesota (MN)</a></th><td class="days-cell">21 days</td><td>21 days after termination and receipt of mailing address; 1% interest; itemized statement; penalty equal to the amount withheld</td><td><a href="https://www.revisor.mn.gov/statutes/cite/504B.178" rel="noopener">Minn. Stat. § 504B.178, subd. 3</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/mississippi">Mississippi (MS)</a></th><td class="days-cell">45 days</td><td>45 days after termination, possession and tenant demand; itemized written notice; bad-faith penalty up to $200</td><td><a href="https://law.justia.com/codes/mississippi/title-89/chapter-8/section-89-8-21/" rel="noopener">Miss. Code Ann. § 89-8-21(3)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/missouri">Missouri (MO)</a></th><td class="days-cell">30 days</td><td>30 days to refund or send an itemized damages list + balance; mailing to last known address suffices; double damages if late</td><td><a href="https://revisor.mo.gov/main/OneSection.aspx?section=535.300" rel="noopener">Mo. Rev. Stat. § 535.300.3</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/montana">Montana (MT)</a></th><td class="days-cell">10 days / 30 days</td><td>10 days if no deductions; 30 days if damages, cleaning or rent are claimed; written list + refund; electronic payment allowed</td><td><a href="https://mca.legmt.gov/bills/mca/title_0700/chapter_0250/part_0020/section_0020/0700-0250-0020-0020.html" rel="noopener">Mont. Code Ann. § 70-25-202</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/nebraska">Nebraska (NE)</a></th><td class="days-cell">14 days</td><td>14 days; balance + written itemization delivered or mailed; willful failure: liquidated damages up to lesser of 1 month&#x27;s rent or 2x deposit</td><td><a href="https://www.nebraskalegislature.gov/laws/statutes.php?statute=76-1416" rel="noopener">Neb. Rev. Stat. § 76-1416(2)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/nevada">Nevada (NV)</a></th><td class="days-cell">30 days</td><td>30 days; itemized written accounting; deposit capped at 3 months&#x27; rent; penalty = entire deposit plus up to the same amount</td><td><a href="https://www.leg.state.nv.us/NRS/NRS-118A.html#NRS118ASec242" rel="noopener">Nev. Rev. Stat. § 118A.242(4)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/new-hampshire">New Hampshire (NH)</a></th><td class="days-cell">30 days</td><td>30 days plus interest; itemized list with evidence of repairs; double damages + interest if late; shared facilities have special rules</td><td><a href="https://www.gencourt.state.nh.us/rsa/html/LV/540-A/540-A-7.htm" rel="noopener">N.H. Rev. Stat. Ann. § 540-A:7, I</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/new-jersey">New Jersey (NJ)</a></th><td class="days-cell">30 days</td><td>Deposit + interest; itemized deductions; broken lease: clock starts at re-rental or lease end</td><td><a href="https://law.justia.com/codes/new-jersey/title-46/section-46-8-21-1/" rel="noopener">N.J.S.A. 46:8-21.1</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/new-mexico">New Mexico (NM)</a></th><td class="days-cell">30 days</td><td>30 days; itemized deductions list + balance; late = forfeits withholding, counterclaims and attorney fees; $250 bad-faith penalty</td><td><a href="https://law.justia.com/codes/new-mexico/chapter-47/article-8/section-47-8-18/" rel="noopener">N.M. Stat. § 47-8-18(C)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/new-york">New York (NY)</a></th><td class="days-cell">14 days</td><td>Itemized statement; late = forfeits right to retain; non-rent-stabilized units</td><td><a href="https://www.nysenate.gov/legislation/laws/GOB/7-108" rel="noopener">N.Y. Gen. Oblig. Law § 7-108(1-a)(e)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/north-carolina">North Carolina (NC)</a></th><td class="days-cell">30 days / 60 days</td><td>Interim accounting at 30 days and final at 60 if claim undetermined; hold 6 months if address unknown</td><td><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html" rel="noopener">N.C.G.S. § 42-52</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/north-dakota">North Dakota (ND)</a></th><td class="days-cell">30 days</td><td>30 days after the lease ends and possession is delivered; itemization + notice of amount due; interest if lived 9+ months; treble damages</td><td><a href="https://ndlegis.gov/cencode/t47c16.pdf" rel="noopener">N.D. Cent. Code § 47-16-07.1(3)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/ohio">Ohio (OH)</a></th><td class="days-cell">30 days</td><td>Itemized written notice + amount due; tenant must give written forwarding address</td><td><a href="https://codes.ohio.gov/ohio-revised-code/section-5321.16" rel="noopener">Ohio Rev. Code § 5321.16(B)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/oklahoma">Oklahoma (OK)</a></th><td class="days-cell">45 days</td><td>45 days after termination, possession and written demand; itemized written statement; deposit held in escrow; reverts after 6 months</td><td><a href="https://law.justia.com/codes/oklahoma/title-41/section-41-115/" rel="noopener">Okla. Stat. tit. 41, § 115(B)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/oregon">Oregon (OR)</a></th><td class="days-cell">31 days</td><td>31 days after termination and possession; written accounting with the specific basis; double damages if late or in bad faith</td><td><a href="https://www.oregonlegislature.gov/bills%5Flaws/ors/ors090.html" rel="noopener">ORS § 90.300(12)-(13)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/pennsylvania">Pennsylvania (PA)</a></th><td class="days-cell">30 days</td><td>Lease end or surrender, whichever first; tenant must give new address in writing</td><td><a href="https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0020.005.000.012.000..HTM" rel="noopener">68 P.S. § 250.512(a)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/rhode-island">Rhode Island (RI)</a></th><td class="days-cell">20 days</td><td>20 days after the latest of termination, possession or forwarding address; itemized notice; double damages + attorney fees</td><td><a href="https://webserver.rilegislature.gov/statutes/title34/34-18/34-18-19.HTM" rel="noopener">R.I. Gen. Laws § 34-18-19(b)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/south-carolina">South Carolina (SC)</a></th><td class="days-cell">30 days</td><td>30 days after termination, possession and tenant demand; itemized notice; tenant must give a forwarding address; treble damages</td><td><a href="https://www.scstatehouse.gov/code/t27c040" rel="noopener">S.C. Code § 27-40-410(a)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/south-dakota">South Dakota (SD)</a></th><td class="days-cell">21 days / 45 days</td><td>21 days (up from 14 under 2026 SB 4); 45 days for itemized accounting on tenant request; forfeits the right to withhold if late</td><td><a href="https://sdlegislature.gov/Statutes/43-32-24" rel="noopener">SDCL § 43-32-24</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/tennessee">Tennessee (TN)</a></th><td class="days-cell">No fixed deadline</td><td>No fixed deadline; URLTA counties (&gt;75k pop.): damage listing, separate account, refund notice with 60-day response window</td><td><a href="https://law.justia.com/codes/tennessee/title-66/chapter-28/part-3/section-66-28-301/" rel="noopener">Tenn. Code Ann. § 66-28-301</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/texas">Texas (TX)</a></th><td class="days-cell">30 days</td><td>Runs from surrender; tenant must give written forwarding address; itemized deductions</td><td><a href="https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm" rel="noopener">Tex. Prop. Code § 92.103</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/utah">Utah (UT)</a></th><td class="days-cell">30 days</td><td>30 days after vacating and returning possession; balance + itemized deductions; 5 business days after tenant notice; $100 penalty</td><td><a href="https://le.utah.gov/xcode/Title57/Chapter17/57-17-S3.html" rel="noopener">Utah Code § 57-17-3(2)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/vermont">Vermont (VT)</a></th><td class="days-cell">14 days / 60 days</td><td>14 days from vacating or discovery of abandonment; 60 days for seasonal (non-primary) rentals; itemized deductions; forfeits withholding if late</td><td><a href="https://legislature.vermont.gov/statutes/section/09/137/04461" rel="noopener">9 V.S.A. § 4461(c)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/virginia">Virginia (VA)</a></th><td class="days-cell">45 days</td><td>45 days after termination or vacating, whichever is later; itemized notice; up to 2 months&#x27; rent; no forwarding address -&gt; escrow</td><td><a href="https://law.lis.virginia.gov/vacode/55.1-1226/" rel="noopener">Va. Code § 55.1-1226(A)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/washington">Washington (WA)</a></th><td class="days-cell">30 days</td><td>Statement + invoices; full deposit liability if late; 30 days since 2023 (was 21)</td><td><a href="https://app.leg.wa.gov/RCW/default.aspx?Cite=59.18.280" rel="noopener">RCW 59.18.280(1)(a)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/west-virginia">West Virginia (WV)</a></th><td class="days-cell">60 days / 75 days</td><td>60 days after tenancy ends (or 45 days after a new tenant moves in, if shorter); +15 days to itemize if a third-party contractor is needed</td><td><a href="https://code.wvlegislature.gov/37-6a-2/" rel="noopener">W. Va. Code § 37-6A-1(7); § 37-6A-2(a),(c)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/wisconsin">Wisconsin (WI)</a></th><td class="days-cell">21 days</td><td>21 days after the rental agreement terminates; itemized statement of withholdings; double damages + costs if late</td><td><a href="https://docs.legis.wisconsin.gov/statutes/statutes/704/28" rel="noopener">Wis. Stat. § 704.28(4); Wis. Admin. Code § ATCP 134.06(2)</a></td></tr>
+          <tr><th scope="row"><a href="https://calc.lxp4.dpdns.org/deposit/wyoming">Wyoming (WY)</a></th><td class="days-cell">30 days / 60 days</td><td>30 days after termination (or 15 days after new address, if later); +30 days for damage; 10 days for utility deposits</td><td><a href="https://law.justia.com/codes/wyoming/title-1/chapter-21/article-12/section-1-21-1208/" rel="noopener">Wyo. Stat. § 1-21-1208(a)</a></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="hint" style="margin-top:.6rem">* Arizona counts 14 days excluding Saturdays, Sundays and legal holidays. All other states listed count calendar days.</p>
+    <p class="hint" style="margin-top:.6rem">* Arizona counts 14 days excluding Saturdays, Sundays and legal holidays. Every other state in the table counts calendar days, except Kentucky and Tennessee, whose statutes set no fixed deadline (the lease controls; see the notes on their state pages). The deadline is counted from the move-out date you enter — see each state guide for the start event its statute uses (receipt of a forwarding address, lease end, or tenant demand).</p>
   </section>
 
   <!-- ============ CTA ============ -->
@@ -462,7 +544,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <p>Nyl Studio · Free landlord calculators. Educational information only — not legal, tax or accounting advice.</p>
+    <p>Nyl Studio · Free landlord calculators for all 50 states + D.C. Educational information only — not legal, tax or accounting advice.</p>
     <p>State deposit rules verified December 25, 2026 against the statutes linked above. Laws change; confirm with your state or a local attorney before relying on a deadline.</p>
   </div>
 </footer>
@@ -717,219 +799,705 @@
 
   /* ---------------- Security deposit deadlines ---------------- */
   var STATE_INFO = {
-    AZ: {
-      name: 'Arizona', days: 14, kind: 'az-workdays',
-      deadlineText: '14 days excluding weekends and legal holidays',
-      short: 'Excludes weekends & legal holidays; after termination, possession and tenant demand; itemized list',
-      cite: 'A.R.S. § 33-1321(D)',
-      url: 'https://www.azleg.gov/ars/33/01321.htm',
+    AK: {
+      name: "Alaska", slug: "alaska", days: 14, kind: "calendar",
+      deadlineText: "14 days if the tenant gave proper notice; 30 days if damages are deducted or no proper notice was given",
+      short: "14 days with proper notice; 30 days if damages deducted or no proper notice; itemized written notice mailed to last known address",
+      cite: "Alaska Stat. § 34.03.070(g)",
+      url: "https://www.akleg.gov/basis/statutes.asp?media=print&secEnd=34.03.070&secStart=34.03.070",
       conditions: [
-        'Within 14 days excluding Saturdays, Sundays and other legal holidays after termination of tenancy and delivery of possession and demand by the tenant, provide an itemized list of all deductions and any amount due.',
-        'Mail by first class mail to the tenant\'s last known residence unless other arrangements are made in writing.',
-        'If the tenant does not dispute within 60 days after mailing, the itemized amount is deemed valid; failure to comply can lead to double damages (§ 33-1321(E)).'
+        "If the landlord or tenant gives notice that complies with AS 34.03.290, mail the written itemized notice and refund within 14 days after the tenancy is terminated and possession is delivered by the tenant.",
+        "The landlord has 30 days after termination if costs are deducted for damages caused by the tenant's noncompliance with AS 34.03.120, or if the tenant did not give proper notice (counted from termination, delivery of possession or discovery of abandonment).",
+        "The deposit may not exceed two months' periodic rent except for units renting above $2,000 a month. Willful failure to comply can make the landlord liable for up to twice the amount withheld (AS 34.03.070(d))."
+      ],
+      extras: [
+        { days: 30, kind: "calendar", label: "Deadline if damages are deducted or the tenant gave no proper notice" }
+      ]
+    },
+    AL: {
+      name: "Alabama", slug: "alabama", days: 60, kind: "calendar",
+      deadlineText: "60 days after termination of the tenancy and delivery of possession",
+      short: "60-day refund or itemized notice; written forwarding address requested; first-class mail allowed; double damages if late",
+      cite: "Ala. Code § 35-9A-201(b)-(c)",
+      url: "https://alaleg.gov/code-of-alabama?section=35-9A-201",
+      conditions: [
+        "Within 60 days after termination of the tenancy and delivery of possession, return the deposit or deliver a written notice itemizing any amounts withheld together with the amount due (Act 2014-279 changed the old 35-day period to 60 days).",
+        "The tenant should give a written forwarding address; if none is given, mail the refund or itemization by first-class mail to the tenant's last known address (or the rental address if none).",
+        "A deposit unclaimed by the tenant for 90 days after the notice is forfeited. Failure to mail a timely refund or accounting makes the landlord liable for double the tenant's original deposit (§ 35-9A-201(f))."
+      ],
+      extras: []
+    },
+    AR: {
+      name: "Arkansas", slug: "arkansas", days: 60, kind: "calendar",
+      deadlineText: "60 days after termination of the tenancy and delivery of possession",
+      short: "60-day refund or itemized notice; first-class mail to last known address; unclaimed payment becomes landlord's after 180 days",
+      cite: "Ark. Code Ann. § 18-16-305",
+      url: "https://law.justia.com/codes/arkansas/title-18/subtitle-2/chapter-16/subchapter-3/section-18-16-305/",
+      conditions: [
+        "Within 60 days after termination of the tenancy, return the deposit or deliver a written itemized notice of accrued rent and damages together with the balance due (the deadline was 30 days before Act 559 of 2009).",
+        "Mailing the written notice and payment by first class mail to the tenant's last known address is sufficient compliance; if returned undelivered after reasonable effort, the payment becomes the landlord's property 180 days after mailing.",
+        "The security-deposit law (Ark. Code Ann. § 18-16-301 et seq.) exempts an individual owner (with spouse, minor children and related entities) who owns five or fewer dwelling units, unless a third party manages them for a fee."
+      ],
+      extras: []
+    },
+    AZ: {
+      name: "Arizona", slug: "arizona", days: 14, kind: "az-workdays",
+      deadlineText: "14 days excluding weekends and legal holidays",
+      short: "Excludes weekends & legal holidays; after termination, possession and tenant demand; itemized list",
+      cite: "A.R.S. § 33-1321(D)",
+      url: "https://www.azleg.gov/ars/33/01321.htm",
+      conditions: [
+        "Within 14 days excluding Saturdays, Sundays and other legal holidays after termination of tenancy and delivery of possession and demand by the tenant, provide an itemized list of all deductions and any amount due.",
+        "Mail by first class mail to the tenant's last known residence unless other arrangements are made in writing.",
+        "If the tenant does not dispute within 60 days after mailing, the itemized amount is deemed valid; failure to comply can lead to double damages (§ 33-1321(E))."
       ],
       extras: []
     },
     CA: {
-      name: 'California', days: 21, kind: 'calendar',
-      deadlineText: '21 calendar days',
-      short: 'Itemized statement; receipts for deductions over $125; 14 days for late repair receipts',
-      cite: 'Cal. Civ. Code § 1950.5',
-      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5.',
+      name: "California", slug: "california", days: 21, kind: "calendar",
+      deadlineText: "21 calendar days",
+      short: "Itemized statement; receipts for deductions over $125; 14 days for late repair receipts",
+      cite: "Cal. Civ. Code § 1950.5",
+      url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5.",
       conditions: [
-        'No later than 21 calendar days after the tenant vacates, provide an itemized statement listing any deductions and return the remaining balance.',
-        'Attach copies of invoices or receipts for repair and cleaning deductions that exceed $125; if you did the work, describe the work, time and hourly rate.',
-        'If repairs cannot be completed within 21 days, send a good-faith estimate with the statement and receipts within 14 days after completion.',
-        'Bad-faith failure to comply can forfeit the right to claim any of the deposit.'
+        "No later than 21 calendar days after the tenant vacates, provide an itemized statement listing any deductions and return the remaining balance.",
+        "Attach copies of invoices or receipts for repair and cleaning deductions that exceed $125; if you did the work, describe the work, time and hourly rate.",
+        "If repairs cannot be completed within 21 days, send a good-faith estimate with the statement and receipts within 14 days after completion.",
+        "Bad-faith failure to comply can forfeit the right to claim any of the deposit."
       ],
       extras: []
     },
     CO: {
-      name: 'Colorado', days: 30, kind: 'calendar',
-      deadlineText: '30 days (a written lease may extend up to 60 days)',
-      short: 'Lease may extend to 60 days; written reasons + documentation',
-      cite: 'C.R.S. § 38-12-103(1)(a)',
-      url: 'https://law.justia.com/codes/colorado/title-38/tenants-and-landlords/article-12/part-1/section-38-12-103/',
+      name: "Colorado", slug: "colorado", days: 30, kind: "calendar",
+      deadlineText: "30 days (a written lease may extend up to 60 days)",
+      short: "Lease may extend to 60 days; written reasons + documentation",
+      cite: "C.R.S. § 38-12-103(1)(a)",
+      url: "https://law.justia.com/codes/colorado/title-38/tenants-and-landlords/article-12/part-1/section-38-12-103/",
       conditions: [
-        'Within 30 days after the lease terminates or the premises are surrendered (whichever is later), return the deposit or provide a written statement of the exact reasons for retention with documentation.',
-        'A written lease may set a longer period, but not more than 60 days.',
-        'HB25-1249, effective January 1, 2026, changed the default from "one month" to 30 days.',
-        'Wrongful withholding can lead to treble damages after a 7-day demand notice.'
+        "Within 30 days after the lease terminates or the premises are surrendered (whichever is later), return the deposit or provide a written statement of the exact reasons for retention with documentation.",
+        "A written lease may set a longer period, but not more than 60 days.",
+        "HB25-1249, effective January 1, 2026, changed the default from \"one month\" to 30 days.",
+        "Wrongful withholding can lead to treble damages after a 7-day demand notice."
       ],
       extras: [
-        { days: 60, kind: 'calendar', label: 'Longest deadline a written lease may set' }
+        { days: 60, kind: "calendar", label: "Longest deadline a written lease may set" }
       ]
     },
-    FL: {
-      name: 'Florida', days: 15, kind: 'calendar',
-      deadlineText: '15 days if no claim is made; 30 days to send a notice of intent to withhold',
-      short: '15 days if no claim; 30 days to send notice of intent to withhold; tenant has 15 days to object',
-      cite: 'Fla. Stat. § 83.49(3)',
-      url: 'https://www.flsenate.gov/Laws/Statutes/2026/083.49',
+    CT: {
+      name: "Connecticut", slug: "connecticut", days: 21, kind: "calendar",
+      deadlineText: "21 days after termination of the tenancy, or 15 days after the tenant gives a written forwarding address — whichever is later",
+      short: "21 days (or 15 days after written forwarding address, if later); deposit plus interest; itemized damages statement; 2x penalty",
+      cite: "Conn. Gen. Stat. § 47a-21(d)(2)",
+      url: "https://www.cga.ct.gov/current/pub/chap_831.htm",
       conditions: [
-        'If you do not intend to impose a claim on the deposit: return it within 15 days after the rental agreement ends.',
-        'If you intend to withhold: send the tenant a written notice of intent to impose a claim within 30 days after the rental agreement ends (certified mail, or email per s. 83.505). The tenant then has 15 days after receipt to object in writing.',
-        'If the 30-day notice is not sent, the landlord forfeits the right to impose the claim.',
-        'A tenant who vacates early without 7 days\' written notice may lose the notice requirement, but not the right to the deposit.'
-      ],
-      extras: [
-        { days: 30, kind: 'calendar', label: 'Deadline to send notice of intent to impose a claim (if withholding)' }
-      ]
-    },
-    GA: {
-      name: 'Georgia', days: 30, kind: 'calendar',
-      deadlineText: '30 days',
-      short: 'Written statement of exact reasons; mail to last known address; 3-day inspection rule for 10+ units',
-      cite: 'O.C.G.A. § 44-7-34',
-      url: 'https://law.justia.com/codes/georgia/title-44/chapter-7/article-2/section-44-7-34/',
-      conditions: [
-        'Within 30 days after obtaining possession, return the full deposit or send a written statement of the exact reasons for retaining any portion (with the list of damages).',
-        'Mail the statement and any refund to the tenant\'s last known address by first-class mail; if returned undelivered after reasonable effort, the payment becomes the landlord\'s property 90 days after mailing.',
-        'Landlords who own more than 10 rental units (or use a manager) must also perform a move-out inspection within 3 business days (§ 44-7-33).'
+        "Not later than 21 days after termination of the tenancy, or 15 days after receiving written notice of the tenant's forwarding address, whichever is later, deliver the deposit plus accrued interest, or the balance with a written statement itemizing the nature and amount of damages.",
+        "Public Act 23-207 (effective October 1, 2023) reduced the deadline from 30 days to 21 days — older guides may still say 30.",
+        "A landlord who violates § 47a-21(d)(2) is liable for twice the amount of the deposit (or $10 / twice the interest if the only failure is not paying interest)."
       ],
       extras: []
     },
-    IL: {
-      name: 'Illinois', days: 30, kind: 'calendar',
-      deadlineText: '30 days for an itemized statement; 45 days for a full refund if no statement is sent',
-      short: '30 days itemized statement with receipts; 45 days full refund if no statement; all lessors since 2024',
-      cite: '765 ILCS 710/1',
-      url: 'https://www.ilga.gov/documents/legislation/ilcs/documents/076507100K1.htm',
+    DC: {
+      name: "District of Columbia", slug: "district-of-columbia", days: 45, kind: "calendar",
+      deadlineText: "45 days after termination of the tenancy to refund or give a notice of intent to withhold; 30 more days after that notice to refund the balance",
+      short: "45 days to refund or send withholding notice; 30 more days to itemize and refund; interest for 12+ month tenancies; 3x if bad faith",
+      cite: "D.C. Code § 42-3502.17(e); 14 DCMR § 309.1–309.2",
+      url: "https://code.dccouncil.gov/us/dc/council/code/sections/42-3502.17",
       conditions: [
-        'Within 30 days after the tenant vacates (or the tenant\'s right of possession ends, whichever is later), furnish an itemized statement of damage with paid receipts or estimates.',
-        'If no itemized statement and receipts are sent, return the full security deposit within 45 days.',
-        'Since January 1, 2024 (P.A. 103-224) the Act applies to all residential lessors — the old "5 or more units" threshold was removed.',
-        'If the tenant does not provide a mailing or email address, the landlord is not liable for penalties for failure to deliver.'
+        "Within 45 days after termination of the tenancy, either tender the security deposit with interest or notify the tenant in writing (personally, by email or by certified mail) of the intention to withhold amounts (14 DCMR § 309.1; D.C. Code § 42-3502.17(e)).",
+        "If a withholding notice is given, the landlord has 30 more days (day 75 from move-out) to refund the balance with interest and give an itemized statement of each repair or other use and its cost (14 DCMR § 309.2).",
+        "Interest is owed on tenancies of 12 months or more; the deposit is capped at one month's rent and must be held in an interest-bearing escrow account. D.C. Law 26-156 (effective August 14, 2026) added notice content requirements, a 30-day tenant dispute window and a 10-day response deadline.",
+        "Failure to comply is prima facie evidence that the tenant is entitled to the full deposit with interest; bad-faith failure can lead to treble damages (14 DCMR § 309.5)."
       ],
       extras: [
-        { days: 45, kind: 'calendar', label: 'Full refund deadline if no itemized statement is furnished' }
+        { days: 75, kind: "calendar", label: "Deadline to refund the balance and itemize after a 45-day notice of intent to withhold (45 + 30 days)" }
+      ]
+    },
+    DE: {
+      name: "Delaware", slug: "delaware", days: 20, kind: "calendar",
+      deadlineText: "20 days after expiration or termination of the rental agreement",
+      short: "20 days; deposit in escrow; itemized damages list + balance; tenant has 10 days to object; double damages if late",
+      cite: "25 Del. C. § 5514(e)-(f)",
+      url: "https://delcode.delaware.gov/title25/c055/",
+      conditions: [
+        "Within 20 days after the rental agreement expires or terminates, remit the deposit or provide a written itemized list of damages with estimated repair costs and pay any difference; failing to do so means the landlord acknowledges no damages are due.",
+        "The deposit must be held in an escrow account at a federally insured bank with an office that accepts deposits in Delaware, and the tenant must be told where it is held.",
+        "A tenant who objects in writing within 10 days of receiving the itemized list disputes the amount withheld. Failure to remit within 20 days entitles the tenant to double the amount wrongfully withheld."
+      ],
+      extras: []
+    },
+    FL: {
+      name: "Florida", slug: "florida", days: 15, kind: "calendar",
+      deadlineText: "15 days if no claim is made; 30 days to send a notice of intent to withhold",
+      short: "15 days if no claim; 30 days to send notice of intent to withhold; tenant has 15 days to object",
+      cite: "Fla. Stat. § 83.49(3)",
+      url: "https://www.flsenate.gov/Laws/Statutes/2026/083.49",
+      conditions: [
+        "If you do not intend to impose a claim on the deposit: return it within 15 days after the rental agreement ends.",
+        "If you intend to withhold: send the tenant a written notice of intent to impose a claim within 30 days after the rental agreement ends (certified mail, or email per s. 83.505). The tenant then has 15 days after receipt to object in writing.",
+        "If the 30-day notice is not sent, the landlord forfeits the right to impose the claim.",
+        "A tenant who vacates early without 7 days' written notice may lose the notice requirement, but not the right to the deposit."
+      ],
+      extras: [
+        { days: 30, kind: "calendar", label: "Deadline to send notice of intent to impose a claim (if withholding)" }
+      ]
+    },
+    GA: {
+      name: "Georgia", slug: "georgia", days: 30, kind: "calendar",
+      deadlineText: "30 days",
+      short: "Written statement of exact reasons; mail to last known address; 3-day inspection rule for 10+ units",
+      cite: "O.C.G.A. § 44-7-34",
+      url: "https://law.justia.com/codes/georgia/title-44/chapter-7/article-2/section-44-7-34/",
+      conditions: [
+        "Within 30 days after obtaining possession, return the full deposit or send a written statement of the exact reasons for retaining any portion (with the list of damages).",
+        "Mail the statement and any refund to the tenant's last known address by first-class mail; if returned undelivered after reasonable effort, the payment becomes the landlord's property 90 days after mailing.",
+        "Landlords who own more than 10 rental units (or use a manager) must also perform a move-out inspection within 3 business days (§ 44-7-33)."
+      ],
+      extras: []
+    },
+    HI: {
+      name: "Hawaii", slug: "hawaii", days: 14, kind: "calendar",
+      deadlineText: "14 days after termination of the rental agreement",
+      short: "14 days; itemized notice with receipts or estimates; postmark by day 14 counts; late = return the entire deposit",
+      cite: "Haw. Rev. Stat. § 521-44(c)",
+      url: "https://www.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0044.htm",
+      conditions: [
+        "If any of the deposit is retained, notify the tenant in writing with the reasons and written evidence of the costs (estimates or invoices, receipts for supplies or equipment), and return the remaining deposit not later than 14 days after the rental agreement terminates.",
+        "Failure to give the required notice and information within 14 days means the landlord may not retain any part of the deposit and must return the entire amount.",
+        "Compliance is presumed if the notice and refund are mailed to the address the tenant supplied and postmarked before midnight of the 14th day, or the tenant acknowledges receipt within the 14 days. Tenant suits must be filed within one year after termination."
+      ],
+      extras: []
+    },
+    IA: {
+      name: "Iowa", slug: "iowa", days: 30, kind: "calendar",
+      deadlineText: "30 days from the date of termination of the tenancy and receipt of the tenant's mailing address or delivery instructions",
+      short: "30 days after termination and receipt of the tenant's mailing address; itemized reasons; forfeits the right to withhold if late",
+      cite: "Iowa Code § 562A.12(3)-(4)",
+      url: "https://www.legis.iowa.gov/docs/code/562A.12.pdf",
+      conditions: [
+        "Within 30 days from the date of termination of the tenancy and receipt of the tenant's mailing address or delivery instructions, return the deposit or furnish a written statement showing the specific reason for withholding any portion (Iowa Code § 562A.12(3)).",
+        "A landlord who fails to provide the written statement within 30 days forfeits all rights to withhold any portion of the deposit (§ 562A.12(4)).",
+        "If no mailing address or delivery instructions are provided within one year from termination, the deposit reverts to the landlord. Deposits are capped at two months' rent and must be held in a separate bank, savings and loan or credit union account."
+      ],
+      extras: []
+    },
+    ID: {
+      name: "Idaho", slug: "idaho", days: 21, kind: "calendar",
+      deadlineText: "21 days after surrender of the premises if no time is fixed by agreement; 30 days at most",
+      short: "21 days by default (30 if the agreement sets a longer time); signed itemized statement if anything is withheld; no wear-and-tear deductions",
+      cite: "Idaho Code § 6-321(2)",
+      url: "https://legislature.idaho.gov/statutesrules/idstat/title6/t6ch3/sect6-321/",
+      conditions: [
+        "Refunds must be made within 21 days after surrender of the premises if no time is fixed by agreement, and in any event within 30 days after surrender of the premises by the tenant.",
+        "If less than the full deposit is refunded, a signed statement must itemize the amounts lawfully retained, the purpose and a detailed list of expenditures; the landlord cannot retain anything for normal wear and tear.",
+        "A new owner who takes over the property is liable for refunding the deposit; security deposits managed by a third-party manager must be kept in a separate federally insured account (§ 6-321(3)-(4))."
+      ],
+      extras: [
+        { days: 30, kind: "calendar", label: "Maximum deadline if the lease or rental agreement fixes a longer period" }
+      ]
+    },
+    IL: {
+      name: "Illinois", slug: "illinois", days: 30, kind: "calendar",
+      deadlineText: "30 days for an itemized statement; 45 days for a full refund if no statement is sent",
+      short: "30 days itemized statement with receipts; 45 days full refund if no statement; all lessors since 2024",
+      cite: "765 ILCS 710/1",
+      url: "https://www.ilga.gov/documents/legislation/ilcs/documents/076507100K1.htm",
+      conditions: [
+        "Within 30 days after the tenant vacates (or the tenant's right of possession ends, whichever is later), furnish an itemized statement of damage with paid receipts or estimates.",
+        "If no itemized statement and receipts are sent, return the full security deposit within 45 days.",
+        "Since January 1, 2024 (P.A. 103-224) the Act applies to all residential lessors — the old \"5 or more units\" threshold was removed.",
+        "If the tenant does not provide a mailing or email address, the landlord is not liable for penalties for failure to deliver."
+      ],
+      extras: [
+        { days: 45, kind: "calendar", label: "Full refund deadline if no itemized statement is furnished" }
+      ]
+    },
+    IN: {
+      name: "Indiana", slug: "indiana", days: 45, kind: "calendar",
+      deadlineText: "45 days after termination of the rental agreement and delivery of possession (the clock does not start until the tenant supplies a written mailing address)",
+      short: "45 days after termination and possession; tolled until the tenant gives a written mailing address; itemized notice + amount due",
+      cite: "Ind. Code § 32-31-3-12(a)",
+      url: "https://iga.in.gov/ic/2026/Title_32/Article_31/Chapter_3.pdf",
+      conditions: [
+        "Within 45 days after termination of the rental agreement and delivery of possession, deliver a written notice itemizing any amounts applied to accrued rent, damages or unpaid utility charges, together with the amount due (Ind. Code § 32-31-3-12(a)).",
+        "The landlord is not liable under the chapter until the tenant supplies a mailing address in writing; Indiana courts hold that the 45-day clock is tolled until the tenant provides it.",
+        "If the landlord fails to comply, the tenant may recover the full deposit due plus reasonable attorney's fees; failing to send a notice of damages under § 32-31-3-14 means the landlord agrees no damages are due."
+      ],
+      extras: []
+    },
+    KS: {
+      name: "Kansas", slug: "kansas", days: 30, kind: "calendar",
+      deadlineText: "No later than 30 days after termination, delivery of possession and tenant demand; within 14 days after the amount of deductions is determined",
+      short: "30 days max after termination, possession and tenant demand; balance within 14 days of determining deductions; 1.5x penalty",
+      cite: "Kan. Stat. § 58-2550(b)",
+      url: "https://ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html",
+      conditions: [
+        "If the landlord proposes to retain any portion for expenses, damages or other allowable charges, the balance must be returned within 14 days after the amount is determined, and in no event more than 30 days after termination, delivery of possession and demand by the tenant (K.S.A. 58-2550(b)).",
+        "If the tenant does not make a demand within 30 days after termination, the landlord must mail the portion of the deposit due to the tenant's last known address.",
+        "Failure to comply lets the tenant recover the amount due plus damages equal to 1.5 times the amount wrongfully withheld."
+      ],
+      extras: []
+    },
+    KY: {
+      name: "Kentucky", slug: "kentucky", days: null, kind: "no-fixed",
+      deadlineText: "No fixed return deadline in the statute; the lease and local rules control",
+      short: "No fixed deadline (URLTA areas: refund notice, unclaimed after 60 days); separate account + signed move-in/move-out damage lists",
+      cite: "Ky. Rev. Stat. § 383.580(3),(7)",
+      url: "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=35733",
+      conditions: [
+        "KRS 383.580 sets no number of days for returning a deposit. It applies only where a city or county adopted the Uniform Residential Landlord and Tenant Act (e.g., Louisville-Jefferson County, Lexington-Fayette County, Covington, Newport, Oldham County).",
+        "Where it applies: keep the deposit in a separate account; give signed move-in and move-out damage listings; and if the tenant leaves owing no rent with a refund due, notify the tenant's last known address. If the tenant does not respond within 60 days of the notice, the landlord may retain the deposit (§ 383.580(7)).",
+        "The 30-day period in § 383.580(6) covers applying a deposit to unpaid last-month rent after 30 days with no demand — it is not a general return deadline. Elsewhere in Kentucky, the lease governs the timing."
+      ],
+      extras: []
+    },
+    LA: {
+      name: "Louisiana", slug: "louisiana", days: 30, kind: "calendar",
+      deadlineText: "One month after the lease terminates (shown as 30 days); itemized statement within that month or 15 days after it",
+      short: "1 month (about 30 days) after the lease ends; if withholding, itemized statement within 1 month or 15 days after; tenant gives forwarding address",
+      cite: "La. R.S. § 9:3251(A)",
+      url: "https://legis.la.gov/Legis/Law.aspx?d=107468",
+      conditions: [
+        "Return the deposit within one month after the lease terminates. The statute says \"one month\" rather than a fixed number of days; this calculator uses 30 days as an illustration.",
+        "If any portion is retained, an itemized statement accounting for the retained proceeds and the reasons must be sent within one month after the tenancy terminates or within 15 days after the date that is one month after termination (2026 Act 63 / HB 292, effective August 1, 2026).",
+        "The tenant must give the landlord a forwarding address at termination. The subsection does not apply if the tenant abandons the premises without required notice or before the lease ends."
+      ],
+      extras: [
+        { days: 45, kind: "calendar", label: "Latest itemized-statement deadline when a portion is retained (1 month + 15 days, 2026 Act 63)" }
       ]
     },
     MA: {
-      name: 'Massachusetts', days: 30, kind: 'calendar',
-      deadlineText: '30 days',
-      short: 'Sworn itemized list + receipts; if tenant breaks lease, clock runs from lease end',
-      cite: 'M.G.L. c. 186, § 15B(4)',
-      url: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+      name: "Massachusetts", slug: "massachusetts", days: 30, kind: "calendar",
+      deadlineText: "30 days",
+      short: "Sworn itemized list + receipts; if tenant breaks lease, clock runs from lease end",
+      cite: "M.G.L. c. 186, § 15B(4)",
+      url: "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B",
       conditions: [
-        'Within 30 days after the end of the tenancy (or termination of a tenancy-at-will), return the deposit balance with an itemized list of damages sworn under pains and penalties of perjury, plus estimates, bills or receipts.',
-        'If the tenant has a written lease and moves out before it ends, the 30 days runs from the end of the lease.',
-        'Failure forfeits the right to retain any part of the deposit; the court may award up to treble damages.'
+        "Within 30 days after the end of the tenancy (or termination of a tenancy-at-will), return the deposit balance with an itemized list of damages sworn under pains and penalties of perjury, plus estimates, bills or receipts.",
+        "If the tenant has a written lease and moves out before it ends, the 30 days runs from the end of the lease.",
+        "Failure forfeits the right to retain any part of the deposit; the court may award up to treble damages."
+      ],
+      extras: []
+    },
+    MD: {
+      name: "Maryland", slug: "maryland", days: 45, kind: "calendar",
+      deadlineText: "45 days after the end of the tenancy",
+      short: "45 days with interest; itemized damages list within 45 days; up to 3x penalty; evicted or abandoning tenants must request in writing",
+      cite: "Md. Code, Real Prop. § 8-203(e)-(g)",
+      url: "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&enactments=false&section=8-203",
+      conditions: [
+        "Within 45 days after the end of the tenancy, return the deposit plus simple interest (the Treasury yield or 1.5% a year, whichever is greater), less damages rightfully withheld (Md. Code, Real Prop. § 8-203(e)).",
+        "If any portion is withheld, a written list of damages and an itemized statement of costs must be sent by first-class mail to the tenant's last known address within 45 days; otherwise the landlord forfeits the right to withhold for damages (§ 8-203(g)).",
+        "Interest is owed only if the deposit is $50 or more and has been held for at least 6 months. A tenant who was evicted or abandoned the unit must request the deposit in writing within 45 days; the landlord then has 45 days from that notice. Unjustified failure can mean up to three times the withheld amount plus attorney's fees."
+      ],
+      extras: []
+    },
+    ME: {
+      name: "Maine", slug: "maine", days: 30, kind: "calendar",
+      deadlineText: "Written lease: within the time stated in the lease, not to exceed 30 days; tenancy at will: 21 days",
+      short: "30 days max under a written lease (per its terms); 21 days for a tenancy at will; forfeits the right to withhold if late",
+      cite: "14 M.R.S. § 6033(2)",
+      url: "https://www.legislature.maine.gov/legis/statutes/14/title14sec6033.html",
+      conditions: [
+        "Under a written rental agreement, return the deposit or provide a written statement itemizing the reasons for retention within the time stated in the agreement, which may not exceed 30 days (14 M.R.S. § 6033(2)(A)).",
+        "For a tenancy at will, the deadline is 21 days after termination of the tenancy or surrender and acceptance of the premises, whichever occurs later (§ 6033(2)(B)).",
+        "The statement must be accompanied by payment of the difference between the deposit and the amount retained. Missing the deadline forfeits the right to withhold any part of the deposit; double damages can follow after a 7-day notice."
       ],
       extras: []
     },
     MI: {
-      name: 'Michigan', days: 30, kind: 'calendar',
-      deadlineText: '30 days to mail a notice of damages; 45 days to return the balance or file suit',
-      short: '30-day notice of damages; 45 days to return balance or sue; 4-day forwarding address; e-transfer allowed (2026)',
-      cite: 'MCL 554.609; MCL 554.613',
-      url: 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-609',
+      name: "Michigan", slug: "michigan", days: 30, kind: "calendar",
+      deadlineText: "30 days to mail a notice of damages; 45 days to return the balance or file suit",
+      short: "30-day notice of damages; 45 days to return balance or sue; 4-day forwarding address; e-transfer allowed (2026)",
+      cite: "MCL 554.609; MCL 554.613",
+      url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-609",
       conditions: [
-        'Mail an itemized notice of damages (with estimated cost of each item) within 30 days after termination of occupancy (MCL 554.609).',
-        'Within 45 days after termination of occupancy, either file suit for damages or return the balance of the deposit (MCL 554.613); failure can waive claimed damages and expose double damages.',
-        'Missing the 30-day notice means the landlord agrees no damages are due and must remit the full deposit immediately (MCL 554.610).',
-        'The tenant must give a forwarding address in writing within 4 days (MCL 554.611). Since September 21, 2026 (Act 102), electronic transfers are allowed if deposited within 10 days after mailing the notice.'
+        "Mail an itemized notice of damages (with estimated cost of each item) within 30 days after termination of occupancy (MCL 554.609).",
+        "Within 45 days after termination of occupancy, either file suit for damages or return the balance of the deposit (MCL 554.613); failure can waive claimed damages and expose double damages.",
+        "Missing the 30-day notice means the landlord agrees no damages are due and must remit the full deposit immediately (MCL 554.610).",
+        "The tenant must give a forwarding address in writing within 4 days (MCL 554.611). Since September 21, 2026 (Act 102), electronic transfers are allowed if deposited within 10 days after mailing the notice."
       ],
       extras: [
-        { days: 45, kind: 'calendar', label: 'Deadline to return the balance or file suit' }
+        { days: 45, kind: "calendar", label: "Deadline to return the balance or file suit" }
+      ]
+    },
+    MN: {
+      name: "Minnesota", slug: "minnesota", days: 21, kind: "calendar",
+      deadlineText: "Three weeks (21 days) after termination of the tenancy and receipt of the tenant's mailing address or delivery instructions",
+      short: "21 days after termination and receipt of mailing address; 1% interest; itemized statement; penalty equal to the amount withheld",
+      cite: "Minn. Stat. § 504B.178, subd. 3",
+      url: "https://www.revisor.mn.gov/statutes/cite/504B.178",
+      conditions: [
+        "Within three weeks (21 days) after termination of the tenancy and after receipt of the tenant's mailing address or delivery instructions, return the deposit with interest or furnish a written statement showing the specific reason for any withholding (Minn. Stat. § 504B.178, subd. 3).",
+        "If the dwelling is legally condemned and the tenant has to leave for reasons not due to the tenant's conduct, the deadline is 5 days after the tenant leaves and gives an address.",
+        "Deposits earn simple 1% annual interest; a landlord who misses the deadline is liable for a penalty equal to the amount withheld plus interest, in addition to the deposit itself. If the landlord's interest in the property ends, the deposit must be transferred or returned within 60 days (subd. 5)."
+      ],
+      extras: []
+    },
+    MO: {
+      name: "Missouri", slug: "missouri", days: 30, kind: "calendar",
+      deadlineText: "30 days after the date of termination of the tenancy",
+      short: "30 days to refund or send an itemized damages list + balance; mailing to last known address suffices; double damages if late",
+      cite: "Mo. Rev. Stat. § 535.300.3",
+      url: "https://revisor.mo.gov/main/OneSection.aspx?section=535.300",
+      conditions: [
+        "Within 30 days after the date of termination of the tenancy, either return the full deposit or furnish a written itemized list of the damages withheld together with the balance of the deposit (Mo. Rev. Stat. § 535.300.3).",
+        "Compliance is achieved by mailing the statement and any payment to the tenant's last known address. The tenant must be given reasonable written notice of the date and time of the move-out inspection and may attend.",
+        "Wrongful withholding can lead to damages of twice the amount wrongfully withheld; deposits are capped at two months' rent and the term does not include a pet deposit."
+      ],
+      extras: []
+    },
+    MS: {
+      name: "Mississippi", slug: "mississippi", days: 45, kind: "calendar",
+      deadlineText: "45 days after termination of the tenancy, delivery of possession and demand by the tenant",
+      short: "45 days after termination, possession and tenant demand; itemized written notice; bad-faith penalty up to $200",
+      cite: "Miss. Code Ann. § 89-8-21(3)",
+      url: "https://law.justia.com/codes/mississippi/title-89/chapter-8/section-89-8-21/",
+      conditions: [
+        "Any remaining portion of the deposit must be returned to the tenant no later than 45 days after the termination of the tenancy, the delivery of possession and demand by the tenant (Miss. Code Ann. § 89-8-21(3)).",
+        "Any amount claimed must be itemized in a written notice delivered to the tenant; the landlord may claim only amounts reasonably necessary for unpaid rent, damages beyond ordinary wear and tear, cleaning, or other reasonable and necessary expenses caused by the tenant's default.",
+        "Retention in violation of the section without good faith can expose the landlord to damages of up to $200 in addition to actual damages."
+      ],
+      extras: []
+    },
+    MT: {
+      name: "Montana", slug: "montana", days: 10, kind: "calendar",
+      deadlineText: "10 days if no deductions; 30 days when damages, cleaning or unpaid rent are claimed",
+      short: "10 days if no deductions; 30 days if damages, cleaning or rent are claimed; written list + refund; electronic payment allowed",
+      cite: "Mont. Code Ann. § 70-25-202",
+      url: "https://mca.legmt.gov/bills/mca/title_0700/chapter_0250/part_0020/section_0020/0700-0250-0020-0020.html",
+      conditions: [
+        "If after inspection there are no damages, no cleaning required, and no rent or utilities unpaid, return the security deposit within 10 days (Mont. Code Ann. § 70-25-202(1)(b)).",
+        "Otherwise, within 30 days after the termination of the tenancy or surrender and acceptance of the premises (whichever occurs first), provide a written list of rent due, damages and cleaning charges with payment of the difference (2025 HB 444 amended the delivery methods).",
+        "Refunds may be made by electronic funds transfer, cash, check or other form stated in the rental agreement; the section does not apply where the tenancy ended under certain eviction notices and the landlord has a pending court claim. Normal wear and tear cannot be charged."
+      ],
+      extras: [
+        { days: 30, kind: "calendar", label: "Deadline to send the written list of damages and refund the balance (if deductions)" }
       ]
     },
     NC: {
-      name: 'North Carolina', days: 30, kind: 'calendar',
-      deadlineText: '30 days (interim accounting at 30 days, final accounting within 60 days if the claim cannot be determined)',
-      short: 'Interim accounting at 30 days and final at 60 if claim undetermined; hold 6 months if address unknown',
-      cite: 'N.C.G.S. § 42-52',
-      url: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html',
+      name: "North Carolina", slug: "north-carolina", days: 30, kind: "calendar",
+      deadlineText: "30 days (interim accounting at 30 days, final accounting within 60 days if the claim cannot be determined)",
+      short: "Interim accounting at 30 days and final at 60 if claim undetermined; hold 6 months if address unknown",
+      cite: "N.C.G.S. § 42-52",
+      url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html",
       conditions: [
-        'Within 30 days after termination of the tenancy and delivery of possession, mail or deliver a written itemized statement of any damage together with any balance.',
-        'If the extent of the claim cannot be determined within 30 days: send an interim accounting by day 30 and a final accounting within 60 days.',
-        'If the tenant\'s address is unknown, apply the deposit as permitted after 30 days and hold the balance for at least six months.'
+        "Within 30 days after termination of the tenancy and delivery of possession, mail or deliver a written itemized statement of any damage together with any balance.",
+        "If the extent of the claim cannot be determined within 30 days: send an interim accounting by day 30 and a final accounting within 60 days.",
+        "If the tenant's address is unknown, apply the deposit as permitted after 30 days and hold the balance for at least six months."
       ],
       extras: [
-        { days: 60, kind: 'calendar', label: 'Final accounting if the claim cannot be determined within 30 days' }
+        { days: 60, kind: "calendar", label: "Final accounting if the claim cannot be determined within 30 days" }
       ]
     },
-    NJ: {
-      name: 'New Jersey', days: 30, kind: 'calendar',
-      deadlineText: '30 days',
-      short: 'Deposit + interest; itemized deductions; broken lease: clock starts at re-rental or lease end',
-      cite: 'N.J.S.A. 46:8-21.1',
-      url: 'https://law.justia.com/codes/new-jersey/title-46/section-46-8-21-1/',
+    ND: {
+      name: "North Dakota", slug: "north-dakota", days: 30, kind: "calendar",
+      deadlineText: "30 days after termination of the lease and delivery of possession by the tenant",
+      short: "30 days after the lease ends and possession is delivered; itemization + notice of amount due; interest if lived 9+ months; treble damages",
+      cite: "N.D. Cent. Code § 47-16-07.1(3)",
+      url: "https://ndlegis.gov/cencode/t47c16.pdf",
       conditions: [
-        'Within 30 days after the lease terminates, return the deposit plus the tenant\'s share of interest, less allowable charges, with an itemized statement.',
-        'Return by personal delivery or registered/certified mail.',
-        'If the tenant breaks the lease, the 30 days runs from re-rental of the unit or lease expiration, whichever comes first (per N.J. DCA guidance).'
+        "Within 30 days after termination of the lease and delivery of possession by the tenant, deliver or mail to the tenant's last furnished address an itemization of any amounts applied, the amount due, and written notice of any amount still owed or refund due (N.D. Cent. Code § 47-16-07.1(3)).",
+        "The deposit must be held in a federally insured interest-bearing savings or checking account for the tenant's benefit; interest must be paid if the tenant occupied the unit for more than nine months.",
+        "Withholding deposit money without reasonable justification exposes the landlord to treble damages (three times the amount withheld) under § 47-16-07.1(4)."
+      ],
+      extras: []
+    },
+    NE: {
+      name: "Nebraska", slug: "nebraska", days: 14, kind: "calendar",
+      deadlineText: "14 days after the date of termination of the tenancy",
+      short: "14 days; balance + written itemization delivered or mailed; willful failure: liquidated damages up to lesser of 1 month's rent or 2x deposit",
+      cite: "Neb. Rev. Stat. § 76-1416(2)",
+      url: "https://www.nebraskalegislature.gov/laws/statutes.php?statute=76-1416",
+      conditions: [
+        "The balance of the deposit and a written itemization must be delivered or mailed to the tenant within 14 days after the date of termination of the tenancy (Neb. Rev. Stat. § 76-1416(2)).",
+        "If no mailing address is provided, the landlord mails the balance and itemization by first-class mail to the tenant's last known address; unclaimed funds are reported as abandoned property after one year.",
+        "Failure lets the tenant recover the deposit, court costs and attorney's fees; a willful failure also brings liquidated damages equal to one month's rent or twice the deposit, whichever is less."
+      ],
+      extras: []
+    },
+    NH: {
+      name: "New Hampshire", slug: "new-hampshire", days: 30, kind: "calendar",
+      deadlineText: "30 days from the termination of the tenancy",
+      short: "30 days plus interest; itemized list with evidence of repairs; double damages + interest if late; shared facilities have special rules",
+      cite: "N.H. Rev. Stat. Ann. § 540-A:7, I",
+      url: "https://www.gencourt.state.nh.us/rsa/html/LV/540-A/540-A-7.htm",
+      conditions: [
+        "Return the security deposit and pay any interest due within 30 days from the termination of the tenancy (RSA 540-A:7, I). The clock runs from termination even if the tenant gives a new address later.",
+        "If damages are claimed, provide a written itemized list indicating the nature of each repair and satisfactory evidence that the repair has been or will be completed (receipts, estimates, bills or invoices).",
+        "Failure makes the landlord liable for twice the deposit plus interest (RSA 540-A:8, I(b)). Shared facilities are also covered by RSA 540-B:10, where a written agreement must state when the deposit will be returned."
+      ],
+      extras: []
+    },
+    NJ: {
+      name: "New Jersey", slug: "new-jersey", days: 30, kind: "calendar",
+      deadlineText: "30 days",
+      short: "Deposit + interest; itemized deductions; broken lease: clock starts at re-rental or lease end",
+      cite: "N.J.S.A. 46:8-21.1",
+      url: "https://law.justia.com/codes/new-jersey/title-46/section-46-8-21-1/",
+      conditions: [
+        "Within 30 days after the lease terminates, return the deposit plus the tenant's share of interest, less allowable charges, with an itemized statement.",
+        "Return by personal delivery or registered/certified mail.",
+        "If the tenant breaks the lease, the 30 days runs from re-rental of the unit or lease expiration, whichever comes first (per N.J. DCA guidance)."
+      ],
+      extras: []
+    },
+    NM: {
+      name: "New Mexico", slug: "new-mexico", days: 30, kind: "calendar",
+      deadlineText: "30 days from termination of the rental agreement or resident departure, whichever is later",
+      short: "30 days; itemized deductions list + balance; late = forfeits withholding, counterclaims and attorney fees; $250 bad-faith penalty",
+      cite: "N.M. Stat. § 47-8-18(C)",
+      url: "https://law.justia.com/codes/new-mexico/chapter-47/article-8/section-47-8-18/",
+      conditions: [
+        "If any portion is retained, provide the resident an itemized written list of deductions and the balance of the deposit within 30 days of the date of termination of the rental agreement or resident departure, whichever is later (N.M. Stat. § 47-8-18(C)).",
+        "Mailing the statement and any payment to the tenant's last known address is sufficient compliance.",
+        "If the statement is not provided within 30 days, the owner forfeits the right to withhold any portion, to assert a counterclaim, and to sue independently for property damage, and is liable for court costs and attorney's fees; bad-faith retention adds a $250 civil penalty."
+      ],
+      extras: []
+    },
+    NV: {
+      name: "Nevada", slug: "nevada", days: 30, kind: "calendar",
+      deadlineText: "No later than 30 days after the termination of the tenancy",
+      short: "30 days; itemized written accounting; deposit capped at 3 months' rent; penalty = entire deposit plus up to the same amount",
+      cite: "Nev. Rev. Stat. § 118A.242(4)",
+      url: "https://www.leg.state.nv.us/NRS/NRS-118A.html#NRS118ASec242",
+      conditions: [
+        "No later than 30 days after the termination of the tenancy, provide an itemized written accounting and return any remaining portion of the deposit by hand delivery or by mail to the tenant's present or last known address (NRS 118A.242(4)).",
+        "The deposit (including last month's rent) is capped at three months' periodic rent; a surety bond may be accepted in lieu of part of the deposit if the landlord consents.",
+        "If the landlord fails or refuses to return the remainder within 30 days, the landlord is liable for the entire deposit plus a court-determined sum of up to the entire deposit."
       ],
       extras: []
     },
     NY: {
-      name: 'New York', days: 14, kind: 'calendar',
-      deadlineText: '14 days',
-      short: 'Itemized statement; late = forfeits right to retain; non-rent-stabilized units',
-      cite: 'N.Y. Gen. Oblig. Law § 7-108(1-a)(e)',
-      url: 'https://www.nysenate.gov/legislation/laws/GOB/7-108',
+      name: "New York", slug: "new-york", days: 14, kind: "calendar",
+      deadlineText: "14 days",
+      short: "Itemized statement; late = forfeits right to retain; non-rent-stabilized units",
+      cite: "N.Y. Gen. Oblig. Law § 7-108(1-a)(e)",
+      url: "https://www.nysenate.gov/legislation/laws/GOB/7-108",
       conditions: [
-        'Within 14 days after the tenant vacates, provide an itemized statement showing the basis for any amount kept and return the remaining portion of the deposit.',
-        'If the statement and deposit are not provided within 14 days, the landlord forfeits the right to retain any portion of the deposit.',
-        'Applies to non-rent-stabilized dwelling units; rent-regulated units have separate rules (GOL § 7-107).'
+        "Within 14 days after the tenant vacates, provide an itemized statement showing the basis for any amount kept and return the remaining portion of the deposit.",
+        "If the statement and deposit are not provided within 14 days, the landlord forfeits the right to retain any portion of the deposit.",
+        "Applies to non-rent-stabilized dwelling units; rent-regulated units have separate rules (GOL § 7-107)."
       ],
       extras: []
     },
     OH: {
-      name: 'Ohio', days: 30, kind: 'calendar',
-      deadlineText: '30 days after termination and delivery of possession',
-      short: 'Itemized written notice + amount due; tenant must give written forwarding address',
-      cite: 'Ohio Rev. Code § 5321.16(B)',
-      url: 'https://codes.ohio.gov/ohio-revised-code/section-5321.16',
+      name: "Ohio", slug: "ohio", days: 30, kind: "calendar",
+      deadlineText: "30 days after termination and delivery of possession",
+      short: "Itemized written notice + amount due; tenant must give written forwarding address",
+      cite: "Ohio Rev. Code § 5321.16(B)",
+      url: "https://codes.ohio.gov/ohio-revised-code/section-5321.16",
       conditions: [
-        'Deliver a written itemized notice of any deductions, together with the amount due, within 30 days after termination of the rental agreement and delivery of possession.',
-        'The tenant must provide the landlord with a forwarding or new address in writing; failing to do so bars damages and attorney fees under § 5321.16(C).',
-        'Failure to comply can make the landlord liable for the amount wrongfully withheld plus an equal amount and reasonable attorney fees.'
+        "Deliver a written itemized notice of any deductions, together with the amount due, within 30 days after termination of the rental agreement and delivery of possession.",
+        "The tenant must provide the landlord with a forwarding or new address in writing; failing to do so bars damages and attorney fees under § 5321.16(C).",
+        "Failure to comply can make the landlord liable for the amount wrongfully withheld plus an equal amount and reasonable attorney fees."
+      ],
+      extras: []
+    },
+    OK: {
+      name: "Oklahoma", slug: "oklahoma", days: 45, kind: "calendar",
+      deadlineText: "45 days after termination of tenancy, delivery of possession and written demand by the tenant",
+      short: "45 days after termination, possession and written demand; itemized written statement; deposit held in escrow; reverts after 6 months",
+      cite: "Okla. Stat. tit. 41, § 115(B)",
+      url: "https://law.justia.com/codes/oklahoma/title-41/section-41-115/",
+      conditions: [
+        "If the landlord retains any portion for rent, damages or other allowable charges, return the balance without interest within 45 days after termination of the tenancy, delivery of possession and written demand by the tenant (41 O.S. § 115(B)).",
+        "The itemized written statement must be delivered in person or by mail with return receipt requested. If the tenant does not make written demand within six months after termination, the deposit reverts to the landlord.",
+        "The deposit must be kept in an escrow account at a federally insured financial institution in Oklahoma; failure to comply lets the tenant recover the deposit and prepaid rent."
+      ],
+      extras: []
+    },
+    OR: {
+      name: "Oregon", slug: "oregon", days: 31, kind: "calendar",
+      deadlineText: "31 days after the tenancy terminates and the tenant delivers possession",
+      short: "31 days after termination and possession; written accounting with the specific basis; double damages if late or in bad faith",
+      cite: "ORS § 90.300(12)-(13)",
+      url: "https://www.oregonlegislature.gov/bills%5Flaws/ors/ors090.html",
+      conditions: [
+        "Within 31 days after the tenancy terminates and the tenant delivers possession, return the deposit or the portion not claimed, and give a written accounting stating specifically the basis of any claim (ORS 90.300(12)-(13)).",
+        "The accounting and refund must be given by personal delivery, first class mail, or email where ORS 90.155 allows it. A separate accounting is required for deposits and prepaid rent.",
+        "If the landlord fails to comply, or withholds in bad faith, the tenant may recover twice the amount withheld. Special timing rules apply when the tenancy is for a manufactured dwelling or floating home space that was abandoned (§ 90.300(15))."
       ],
       extras: []
     },
     PA: {
-      name: 'Pennsylvania', days: 30, kind: 'calendar',
-      deadlineText: '30 days from lease termination or surrender (whichever occurs first)',
-      short: 'Lease end or surrender, whichever first; tenant must give new address in writing',
-      cite: '68 P.S. § 250.512(a)',
-      url: 'https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0020.005.000.012.000..HTM',
+      name: "Pennsylvania", slug: "pennsylvania", days: 30, kind: "calendar",
+      deadlineText: "30 days from lease termination or surrender (whichever occurs first)",
+      short: "Lease end or surrender, whichever first; tenant must give new address in writing",
+      cite: "68 P.S. § 250.512(a)",
+      url: "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0020.005.000.012.000..HTM",
       conditions: [
-        'Within 30 days of lease termination or surrender and acceptance of the premises (whichever occurs first), provide a written list of damages and pay the difference between the deposit and actual damages.',
-        'The tenant must give the landlord a new address in writing upon termination or surrender; otherwise the landlord is relieved from liability under this section (§ 250.512(e)).',
-        'Failure to send the written list within 30 days forfeits the right to withhold any part of the deposit; double damages may apply (§ 250.512(b)–(c)).'
+        "Within 30 days of lease termination or surrender and acceptance of the premises (whichever occurs first), provide a written list of damages and pay the difference between the deposit and actual damages.",
+        "The tenant must give the landlord a new address in writing upon termination or surrender; otherwise the landlord is relieved from liability under this section (§ 250.512(e)).",
+        "Failure to send the written list within 30 days forfeits the right to withhold any part of the deposit; double damages may apply (§ 250.512(b)–(c))."
+      ],
+      extras: []
+    },
+    RI: {
+      name: "Rhode Island", slug: "rhode-island", days: 20, kind: "calendar",
+      deadlineText: "20 days after the later of termination of the tenancy, delivery of possession, or the tenant providing a forwarding address",
+      short: "20 days after the latest of termination, possession or forwarding address; itemized notice; double damages + attorney fees",
+      cite: "R.I. Gen. Laws § 34-18-19(b)",
+      url: "https://webserver.rilegislature.gov/statutes/title34/34-18/34-18-19.HTM",
+      conditions: [
+        "Deliver the written notice itemizing any deductions and the amount of the deposit due within 20 days after the later of termination of the tenancy, delivery of possession, or the tenant providing a forwarding address (R.I. Gen. Laws § 34-18-19(b)).",
+        "The deposit is capped at one month's rent; a separate furniture deposit is allowed only for furnished apartments whose furniture is worth $5,000 or more.",
+        "If the landlord fails to comply, the tenant may recover the amount due plus twice the amount wrongfully withheld and reasonable attorney fees."
+      ],
+      extras: []
+    },
+    SC: {
+      name: "South Carolina", slug: "south-carolina", days: 30, kind: "calendar",
+      deadlineText: "30 days after termination of the tenancy, delivery of possession and demand by the tenant, whichever is later",
+      short: "30 days after termination, possession and tenant demand; itemized notice; tenant must give a forwarding address; treble damages",
+      cite: "S.C. Code § 27-40-410(a)",
+      url: "https://www.scstatehouse.gov/code/t27c040",
+      conditions: [
+        "Any deduction from the deposit must be itemized in a written notice with the amount due within 30 days after termination of the tenancy and delivery of possession and demand by the tenant, whichever is later (S.C. Code § 27-40-410(a)).",
+        "The tenant must provide a forwarding or new address in writing; without it the tenant cannot recover damages if the landlord had no notice of the tenant's whereabouts and mailed notice to the last known address.",
+        "If the landlord fails to return the deposit with the required notice, the tenant may recover three times the amount wrongfully withheld plus reasonable attorney's fees."
+      ],
+      extras: []
+    },
+    SD: {
+      name: "South Dakota", slug: "south-dakota", days: 21, kind: "calendar",
+      deadlineText: "21 days after termination of the tenancy and receipt of the tenant's mailing address or delivery instructions (14 days before 2026)",
+      short: "21 days (up from 14 under 2026 SB 4); 45 days for itemized accounting on tenant request; forfeits the right to withhold if late",
+      cite: "SDCL § 43-32-24",
+      url: "https://sdlegislature.gov/Statutes/43-32-24",
+      conditions: [
+        "Return the deposit or furnish a written statement showing the specific reasons for withholding within 21 days after termination of the tenancy and receipt of the tenant's mailing address or delivery instructions (SDCL 43-32-24).",
+        "The deadline was two weeks (14 days) until 2026 Senate Bill 4 (2026 Sess. L. ch. 179), which changed it to 21 days; older guides may still list 14 days.",
+        "Within 45 days after termination, upon request of the tenant, the landlord must provide an itemized accounting of any deposit withheld. Missing the deadline forfeits all rights to withhold any portion of the deposit."
+      ],
+      extras: [
+        { days: 45, kind: "calendar", label: "Deadline for an itemized accounting of a withheld deposit, upon tenant request" }
+      ]
+    },
+    TN: {
+      name: "Tennessee", slug: "tennessee", days: null, kind: "no-fixed",
+      deadlineText: "No fixed return deadline in the statute; the lease controls, and the URLTA section applies only in covered counties",
+      short: "No fixed deadline; URLTA counties (>75k pop.): damage listing, separate account, refund notice with 60-day response window",
+      cite: "Tenn. Code Ann. § 66-28-301",
+      url: "https://law.justia.com/codes/tennessee/title-66/chapter-28/part-3/section-66-28-301/",
+      conditions: [
+        "Tenn. Code Ann. § 66-28-301 does not set a fixed number of days for returning a deposit or sending the damage listing, and the section applies only in counties with a population over 75,000 (2010 census), such as Davidson, Shelby, Knox, Hamilton and Rutherford.",
+        "Inside those counties: keep the deposit in a separate account; give the tenant the right to a move-out inspection and a damage listing; if the tenant leaves owing no rent and a refund is due, send notice of the refund amount to the last known address. If the tenant does not respond within 60 days of the notice, the landlord may retain the deposit (§ 66-28-301(f)).",
+        "Physical damage not found at inspection may be charged only if discovered before the earlier of 30 days after the tenant vacated or 7 days after a new tenant takes possession (§ 66-28-301(g))."
       ],
       extras: []
     },
     TX: {
-      name: 'Texas', days: 30, kind: 'calendar',
-      deadlineText: '30 days after the tenant surrenders the premises',
-      short: 'Runs from surrender; tenant must give written forwarding address; itemized deductions',
-      cite: 'Tex. Prop. Code § 92.103',
-      url: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm',
+      name: "Texas", slug: "texas", days: 30, kind: "calendar",
+      deadlineText: "30 days after the tenant surrenders the premises",
+      short: "Runs from surrender; tenant must give written forwarding address; itemized deductions",
+      cite: "Tex. Prop. Code § 92.103",
+      url: "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm",
       conditions: [
-        'Refund the security deposit on or before the 30th day after the date the tenant surrenders the premises (Tex. Prop. Code § 92.103).',
-        'The landlord is not obligated to return the deposit or give a written description until the tenant gives a written forwarding address (§ 92.107).',
-        'If any part is retained, give a written description and itemized list of deductions (§ 92.104); a refund or accounting postmarked by the deadline counts (§ 92.1041).',
-        'Missing the deadline creates a presumption of bad faith (§ 92.109).'
+        "Refund the security deposit on or before the 30th day after the date the tenant surrenders the premises (Tex. Prop. Code § 92.103).",
+        "The landlord is not obligated to return the deposit or give a written description until the tenant gives a written forwarding address (§ 92.107).",
+        "If any part is retained, give a written description and itemized list of deductions (§ 92.104); a refund or accounting postmarked by the deadline counts (§ 92.1041).",
+        "Missing the deadline creates a presumption of bad faith (§ 92.109)."
       ],
       extras: []
     },
-    WA: {
-      name: 'Washington', days: 30, kind: 'calendar',
-      deadlineText: '30 days',
-      short: 'Statement + invoices; full deposit liability if late; 30 days since 2023 (was 21)',
-      cite: 'RCW 59.18.280(1)(a)',
-      url: 'https://app.leg.wa.gov/RCW/default.aspx?Cite=59.18.280',
+    UT: {
+      name: "Utah", slug: "utah", days: 30, kind: "calendar",
+      deadlineText: "30 days after the day the renter vacates and returns possession",
+      short: "30 days after vacating and returning possession; balance + itemized deductions; 5 business days after tenant notice; $100 penalty",
+      cite: "Utah Code § 57-17-3(2)",
+      url: "https://le.utah.gov/xcode/Title57/Chapter17/57-17-S3.html",
       conditions: [
-        'Within 30 days after termination of the rental agreement and vacation of the premises (or 30 days after learning of an abandonment), provide a full and specific statement of the basis for retaining any of the deposit, with documentation and any refund due.',
-        'The deadline was extended from 21 to 30 days in 2023 (2023 c 331 § 4) — older guides may still say 21 days.',
-        'Failure to comply makes the landlord liable for the full amount of the deposit and bars defenses; the court may award up to two times the deposit for intentional refusal.'
+        "No later than 30 days after the day the renter vacates and returns possession, mail or deliver the balance of any deposit and prepaid rent, and a written notice itemizing any deductions (Utah Code § 57-17-3(2)).",
+        "The 2025 General Session amendment (Chapter 275) simplified the timing to 30 days after the renter vacates and returns possession; delivery may be to the last known address or electronically by a means the renter provided.",
+        "If the landlord misses the deadline, the renter may serve a notice to provide deposit disposition; the landlord then has 5 business days to comply or owe the full deposit, prepaid rent and a $100 penalty (§ 57-17-3(3)-(5))."
       ],
       extras: []
+    },
+    VA: {
+      name: "Virginia", slug: "virginia", days: 45, kind: "calendar",
+      deadlineText: "45 days after the termination date of the tenancy or the date the tenant vacates, whichever occurs last",
+      short: "45 days after termination or vacating, whichever is later; itemized notice; up to 2 months' rent; no forwarding address -> escrow",
+      cite: "Va. Code § 55.1-1226(A)",
+      url: "https://law.lis.virginia.gov/vacode/55.1-1226/",
+      conditions: [
+        "The deposit and any deductions, damages and charges must be itemized in a written notice given to the tenant, with any amount due, within 45 days after the termination date of the tenancy or the date the tenant vacates, whichever occurs last (Va. Code § 55.1-1226(A)).",
+        "The deposit is capped at two months' periodic rent. If no forwarding address is provided, the landlord may keep the deposit in escrow; after one year from the end of the 45-day period it is remitted to the State Treasurer as unclaimed property.",
+        "If there is more than one tenant, disposition is made by one check payable to all tenants. The lease may provide for expedited processing with an administrative fee if the tenant requests it in a separate written document (§ 55.1-1226(D))."
+      ],
+      extras: []
+    },
+    VT: {
+      name: "Vermont", slug: "vermont", days: 14, kind: "calendar",
+      deadlineText: "14 days after the tenant vacates (or the landlord discovers abandonment); 60 days for seasonal rentals",
+      short: "14 days from vacating or discovery of abandonment; 60 days for seasonal (non-primary) rentals; itemized deductions; forfeits withholding if late",
+      cite: "9 V.S.A. § 4461(c)",
+      url: "https://legislature.vermont.gov/statutes/section/09/137/04461",
+      conditions: [
+        "Return the deposit with a written statement itemizing any deductions within 14 days from the date the landlord discovers that the tenant vacated or abandoned the unit, or the date the tenant vacated if the landlord received notice of that date (9 V.S.A. § 4461(c)).",
+        "For seasonal occupancy of a dwelling unit not intended as a primary residence, the deposit and written statement must be returned within 60 days.",
+        "Missing the deadline forfeits the right to withhold any portion of the deposit; willful failure can bring double damages plus attorney's fees and costs. Delivery is by hand or mail to the last known address."
+      ],
+      extras: [
+        { days: 60, kind: "calendar", label: "Deadline for seasonal rentals not used as a primary residence" }
+      ]
+    },
+    WA: {
+      name: "Washington", slug: "washington", days: 30, kind: "calendar",
+      deadlineText: "30 days",
+      short: "Statement + invoices; full deposit liability if late; 30 days since 2023 (was 21)",
+      cite: "RCW 59.18.280(1)(a)",
+      url: "https://app.leg.wa.gov/RCW/default.aspx?Cite=59.18.280",
+      conditions: [
+        "Within 30 days after termination of the rental agreement and vacation of the premises (or 30 days after learning of an abandonment), provide a full and specific statement of the basis for retaining any of the deposit, with documentation and any refund due.",
+        "The deadline was extended from 21 to 30 days in 2023 (2023 c 331 § 4) — older guides may still say 21 days.",
+        "Failure to comply makes the landlord liable for the full amount of the deposit and bars defenses; the court may award up to two times the deposit for intentional refusal."
+      ],
+      extras: []
+    },
+    WI: {
+      name: "Wisconsin", slug: "wisconsin", days: 21, kind: "calendar",
+      deadlineText: "21 days after the rental agreement ends (or after the unit is re-rented / the landlord learns the tenant vacated)",
+      short: "21 days after the rental agreement terminates; itemized statement of withholdings; double damages + costs if late",
+      cite: "Wis. Stat. § 704.28(4); Wis. Admin. Code § ATCP 134.06(2)",
+      url: "https://docs.legis.wisconsin.gov/statutes/statutes/704/28",
+      conditions: [
+        "Deliver or mail the full deposit, less lawful withholdings, within 21 days after the rental agreement terminates (or the date a new tenant's tenancy begins if the tenant left early and the unit was re-rented, or the date the landlord learns the tenant vacated) (Wis. Stat. § 704.28(4)).",
+        "If any amount is withheld, a written statement accounting for all amounts withheld must be delivered or mailed within the same 21-day period (Wis. Admin. Code § ATCP 134.06(4)).",
+        "A landlord who violates these rules can be liable for double the deposit plus court costs and attorney's fees under Wis. Stat. § 100.20(5); normal wear and tear cannot be withheld."
+      ],
+      extras: []
+    },
+    WV: {
+      name: "West Virginia", slug: "west-virginia", days: 60, kind: "calendar",
+      deadlineText: "Within the notice period: 60 days after the tenancy ends, or 45 days after a subsequent tenant takes possession, whichever is shorter",
+      short: "60 days after tenancy ends (or 45 days after a new tenant moves in, if shorter); +15 days to itemize if a third-party contractor is needed",
+      cite: "W. Va. Code § 37-6A-1(7); § 37-6A-2(a),(c)",
+      url: "https://code.wvlegislature.gov/37-6a-2/",
+      conditions: [
+        "Return the deposit less any deductions, with a written itemization, within the applicable \"notice period\": within 60 days of the termination of the tenancy, or within 45 days of the occupation of the premises by a subsequent tenant, whichever period is shorter (W. Va. Code § 37-6A-1(7); § 37-6A-2(a)).",
+        "If damages exceed the deposit and require a third-party contractor, the landlord must give written notice within the notice period; if it does, the landlord has an additional 15 days to provide the itemization of damages and repair cost (§ 37-6A-2(c)).",
+        "Delivery may be by personal delivery or mail to the last known or forwarding address. If a deposit or notice mailed to the last known address is returned non-deliverable, the landlord must hold it for six months for the tenant."
+      ],
+      extras: [
+        { days: 75, kind: "calendar", label: "Extra time to itemize damages that require a third-party contractor (60 + 15 days, if notice given)" }
+      ]
+    },
+    WY: {
+      name: "Wyoming", slug: "wyoming", days: 30, kind: "calendar",
+      deadlineText: "30 days after termination of the rental agreement (or 15 days after receipt of the tenant's new mailing address, whichever is later); extended by 30 days if there is damage",
+      short: "30 days after termination (or 15 days after new address, if later); +30 days for damage; 10 days for utility deposits",
+      cite: "Wyo. Stat. § 1-21-1208(a)",
+      url: "https://law.justia.com/codes/wyoming/title-1/chapter-21/article-12/section-1-21-1208/",
+      conditions: [
+        "Deliver or mail, without interest, the balance of the deposit and an itemized list of deductions within 30 days after termination of the rental agreement or within 15 days after receipt of the renter's new mailing address, whichever is later (Wyo. Stat. § 1-21-1208(a)).",
+        "If there is damage to the rental unit, the period is extended by 30 days (so up to 60 days after termination). The renter should give the landlord a new mailing address within 30 days of termination.",
+        "A separately identified utility deposit must be refunded within 10 days after proof that all utility charges are paid; if no proof is given within 45 days, the owner applies it to the utility debt and refunds any balance within 7 days thereafter."
+      ],
+      extras: [
+        { days: 60, kind: "calendar", label: "Extended deadline if there is damage to the rental unit (30 + 30 days)" }
+      ]
     }
   };
-
   function nthWeekdayOfMonth(year, monthIdx, weekday, n) {
     var first = Date.UTC(year, monthIdx, 1);
     var firstDow = new Date(first).getUTCDay();
@@ -993,6 +1561,29 @@
     var startMs = parseISODate(moveOutISO);
     if (startMs === null) return { ok: false, error: 'Enter a valid move-out date.' };
 
+    if (info.kind === 'no-fixed') {
+      return {
+        ok: true,
+        code: stateCode,
+        name: info.name,
+        days: null,
+        kind: 'no-fixed',
+        deadlineText: info.deadlineText,
+        primaryMs: null,
+        primaryISO: null,
+        primaryShort: null,
+        primaryLong: 'No fixed statutory deadline',
+        startMs: startMs,
+        startShort: fmtDateShort(startMs),
+        spanDays: null,
+        skippedDays: 0,
+        extras: [],
+        conditions: info.conditions,
+        cite: info.cite,
+        url: info.url
+      };
+    }
+
     var primaryMs, skipped = 0;
     if (info.kind === 'az-workdays') {
       var az = addAzDays(startMs, info.days);
@@ -1044,7 +1635,8 @@
     var out = [];
     out.push(res.name + ' security deposit return deadline');
     out.push('Keys returned / move-out date: ' + res.startShort);
-    out.push('Deadline: ' + res.primaryLong + ' (' + res.deadlineText + ')');
+    if (res.kind === 'no-fixed') out.push('Deadline: no fixed statutory deadline — ' + res.deadlineText);
+    else out.push('Deadline: ' + res.primaryLong + ' (' + res.deadlineText + ')');
     if (res.kind === 'az-workdays') out.push('Calendar span: ' + res.spanDays + ' days (' + res.skippedDays + ' weekend/holiday days skipped)');
     for (var i = 0; i < res.extras.length; i++) out.push('• ' + res.extras[i].label + ': ' + res.extras[i].dateLong);
     out.push('Statute: ' + res.cite + ' — ' + res.url);
@@ -1059,7 +1651,7 @@
     var keys = Object.keys(STATE_INFO);
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
-      if (STATE_INFO[k].name.toLowerCase() === q || (STATE_INFO[k].name + ' ' + k).toLowerCase() === q) return k;
+      if (STATE_INFO[k].name.toLowerCase() === q || (STATE_INFO[k].name + ' ' + k).toLowerCase() === q || STATE_INFO[k].slug === q) return k;
     }
     return null;
   }
@@ -1205,7 +1797,9 @@
 
   /* ----- Late fee ----- */
   function syncLateRule() {
-    var rule = $('l-rule').value;
+    var ruleEl = $('l-rule');
+    if (!ruleEl) return;
+    var rule = ruleEl.value;
     var fixedWrap = $('l-fixed-wrap');
     var percentWrap = $('l-percent-wrap');
     var dailyWrap = $('l-daily-wrap');
@@ -1267,22 +1861,28 @@
     }
     var html = '';
     html += '<p class="result-kicker">' + esc(res.name) + ' — return deadline</p>';
-    html += '<p class="result-amount">' + esc(res.primaryLong) + '</p>';
-    html += '<p class="result-sub">' + esc(res.deadlineText) + ' after ' + esc(res.startShort) + ' (' + esc(res.kind === 'az-workdays' ? res.spanDays + ' calendar days, ' + res.skippedDays + ' weekend/holiday day' + (res.skippedDays === 1 ? '' : 's') + ' skipped' : res.days + ' calendar days') + ')</p>';
-    html += '<ul class="breakdown">';
-    if (res.kind === 'az-workdays') {
-      html += '<li class="plain">' + esc(res.startShort) + ' + 14 eligible weekdays (weekends and legal holidays skipped) = ' + esc(res.primaryShort) + '</li>';
+    if (res.kind === 'no-fixed') {
+      html += '<p class="result-amount">No fixed statutory deadline</p>';
+      html += '<p class="result-sub">' + esc(res.deadlineText) + ' — move-out date entered: ' + esc(res.startShort) + '.</p>';
+      html += '<ul class="breakdown"><li class="plain"><strong>' + esc(res.name) + '</strong> sets no number of days in its statute. Check the lease and local rules, and the conditions below, before acting.</li></ul>';
     } else {
-      html += '<li class="plain">' + esc(res.startShort) + ' + ' + res.days + ' days = ' + esc(res.primaryShort) + '</li>';
-    }
-    if (res.extras.length) {
-      html += '<li class="plain"><strong>Other deadlines that may apply:</strong></li>';
-      for (var i = 0; i < res.extras.length; i++) {
-        var ex = res.extras[i];
-        html += '<li class="plain">• ' + esc(ex.label) + ': <strong>' + esc(ex.dateLong) + '</strong> (' + esc(res.startShort) + ' + ' + ex.days + ' days = ' + esc(ex.dateShort) + ')</li>';
+      html += '<p class="result-amount">' + esc(res.primaryLong) + '</p>';
+      html += '<p class="result-sub">' + esc(res.deadlineText) + ' after ' + esc(res.startShort) + ' (' + esc(res.kind === 'az-workdays' ? res.spanDays + ' calendar days, ' + res.skippedDays + ' weekend/holiday day' + (res.skippedDays === 1 ? '' : 's') + ' skipped' : res.days + ' calendar days') + ')</p>';
+      html += '<ul class="breakdown">';
+      if (res.kind === 'az-workdays') {
+        html += '<li class="plain">' + esc(res.startShort) + ' + 14 eligible weekdays (weekends and legal holidays skipped) = ' + esc(res.primaryShort) + '</li>';
+      } else {
+        html += '<li class="plain">' + esc(res.startShort) + ' + ' + res.days + ' days = ' + esc(res.primaryShort) + '</li>';
       }
+      if (res.extras.length) {
+        html += '<li class="plain"><strong>Other deadlines that may apply:</strong></li>';
+        for (var i = 0; i < res.extras.length; i++) {
+          var ex = res.extras[i];
+          html += '<li class="plain">• ' + esc(ex.label) + ': <strong>' + esc(ex.dateLong) + '</strong> (' + esc(res.startShort) + ' + ' + ex.days + ' days = ' + esc(ex.dateShort) + ')</li>';
+        }
+      }
+      html += '</ul>';
     }
-    html += '</ul>';
     html += '<p class="result-kicker" style="margin-top:.9rem">Key conditions</p>';
     html += '<ul class="conditions">';
     for (var j = 0; j < res.conditions.length; j++) html += '<li>' + esc(res.conditions[j]) + '</li>';
